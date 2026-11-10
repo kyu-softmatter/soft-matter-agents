@@ -1,0 +1,9 @@
+{
+  "source_id": "src_person_statement_aura_side_path_20261110",
+  "kind": "operator_recall",
+  "identifier": "The person's choice, around midnight between 2026-11-09 and 2026-11-10, in the microscope manager's window, of 'Side path, no DMD' from the options 'Through the DMD' / 'Side path, no DMD' / 'Not sure', asked which of the microscope's two widefield light paths the Aura III is on. A selected option and not typed words. Committed verbatim as I-20261110-scope-01 in docs/ideas/20261110-scope.md (commit b5d0dc00), relayed to the intake seat by the manager session.",
+  "accessed": "2026-11-10",
+  "grade_rule": "E5. It is the person's answer to a multiple-choice question about how the instrument is built. Nothing says it was read off anything, and nothing was run or measured, so it takes the recollection grade (5.3), the same as the 2026-11-09 stuck-bead reading. A blocked-engine test or a patterned image would be a higher, separate entry.",
+  "what_was_not": "that the Aura is widefield_source_b, that it is on the 'side-coupled' branch as the device table names branches, or that it is on the back port: the person was asked DMD path against side path with no patterning, and not asked a channel id or a port. Reading the answer as the device table's side-coupled branch is the microscope manager's reading, flagged as its own in the finding and in the intake line. The entry says so.",
+  "delivered_by": "microscope-scope-20261105-3, findings item aura_is_on_the_side_coupled_widefield_path_not_the_dmd at 67fa3ae0, task 068. This seat read the cited lines of docs/ideas/20261110-scope.md at b5d0dc00."
+}
