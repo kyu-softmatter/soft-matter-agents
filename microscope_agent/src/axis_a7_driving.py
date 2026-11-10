@@ -45,6 +45,13 @@ axc = _load("_mic_axis_common", "axis_common.py")
 
 AXIS = "a7"
 GAP_IDS = {
+    # Added 2026-11-09 for mic-20261109-001: names the drag-offset question asked that the earlier
+    # questions did not. Each answered absent; the id keeps the observable it was asked under.
+    "stage_max_velocity": "stage_max_velocity_absent",
+    "piezo_bandwidth": "piezo_bandwidth_absent",
+    "piezo_settling_time": "piezo_settling_time_absent",
+    "drag_run_speed_and_pixel_scale_unchecked": "drag_run_speed_and_pixel_scale_unchecked_absent",
+    "stand_z_to_glass_height_2957_5": "stand_z_to_glass_height_2957_5_absent",
     "trap_stiffness": "trap_stiffness",
     "localisation_error": "localisation_error",
     "working_height_above_coverslip": "working_height",

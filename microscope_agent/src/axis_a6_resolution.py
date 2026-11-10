@@ -133,6 +133,11 @@ OWNED = (
 # Every gap in the responses file needs one, because a gap without an id is
 # something an assumption cannot point at (common.schema.json kb_gap.gap_id).
 GAP_IDS = {
+    # Added 2026-11-09 for mic-20261109-001: names the drag-offset question asked that the earlier
+    # questions did not. Each answered absent; the id keeps the observable it was asked under.
+    "numerical_aperture": "numerical_aperture_absent",
+    "objective": "objective_absent",
+    "drag_run_heights_are_fitted_not_measured": "drag_run_heights_are_fitted_not_measured_absent",
     "pixel_size": "sample_plane_pixel_size_absent",
     "magnification": "magnification_is_not_a_number",
     "sensor_active_area": "sensor_active_area_absent",

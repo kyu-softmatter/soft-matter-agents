@@ -1,0 +1,220 @@
+{
+  "card": "axis",
+  "schema_version": "0.1",
+  "id": "axis-mic-20261109-001-widefield_side-a7",
+  "qid": "mic-20261109-001",
+  "thread": "solo-mic-20261109-001",
+  "round": 0,
+  "revision": 1,
+  "author": "microscope_agent",
+  "created_at": "2026-11-10T03:54:10Z",
+  "status": "VALIDATED",
+  "caller_id": "mic-20261109-001:v1:widefield_side:a7",
+  "config": "widefield_side",
+  "axis": "a7",
+  "kb_version": "kbv-31456a00fae4",
+  "method": "deterministic",
+  "verdict": "abstain",
+  "constraints": [],
+  "inequalities": [
+    {
+      "inequality": "escape_velocity_window",
+      "parameter": "trap_velocity",
+      "state": "abstained",
+      "kind": "no_input",
+      "reason": "no trap stiffness exists: the tweezers calibration is GUI-only and the store holds no kappa; x_max is where the ray-optics model stops being defined, and that model was deliberately not taken across (1b)",
+      "missing": [
+        "trap_stiffness",
+        "model_limit_offset"
+      ]
+    },
+    {
+      "inequality": "sampling_above_corner",
+      "parameter": "sampling_rate",
+      "state": "abstained",
+      "kind": "no_input",
+      "reason": "no trap stiffness exists: the tweezers calibration is GUI-only and the store holds no kappa",
+      "missing": [
+        "trap_stiffness"
+      ]
+    },
+    {
+      "inequality": "resolvable_offset_floor",
+      "parameter": "resolvable_offset",
+      "state": "abstained",
+      "kind": "no_input",
+      "reason": "no localisation error exists: the camera entry enters no sensor number, so sigma_loc has nothing to come from; the goal states a decade of resolution and a signal-to-noise target, and neither is a relative error on a trap offset: an SNR is about detecting the bead and x_min is about resolving how far it was pushed. Reading one as the other would put a number into a bound it does not belong to",
+      "missing": [
+        "localisation_error",
+        "target_relative_error"
+      ]
+    },
+    {
+      "inequality": "settling_before_measurement",
+      "parameter": "settling_time",
+      "state": "abstained",
+      "kind": "no_input",
+      "reason": "no trap stiffness exists: the tweezers calibration is GUI-only and the store holds no kappa; the goal states a decade of resolution and a signal-to-noise target, and neither is a relative error on a trap offset: an SNR is about detecting the bead and x_min is about resolving how far it was pushed. Reading one as the other would put a number into a bound it does not belong to",
+      "missing": [
+        "trap_stiffness",
+        "target_relative_error"
+      ]
+    },
+    {
+      "inequality": "trap_splitting_stiffness",
+      "parameter": "trap_count",
+      "state": "abstained",
+      "kind": "no_input",
+      "reason": "no power is requested by this goal and none has been measured; no trap stiffness exists: the tweezers calibration is GUI-only and the store holds no kappa; no measured trap-trap interference spacing exists",
+      "missing": [
+        "total_optical_power",
+        "trap_stiffness",
+        "minimum_trap_spacing"
+      ]
+    },
+    {
+      "inequality": "stage_motion_envelope",
+      "parameter": "stage_velocity",
+      "state": "abstained",
+      "kind": "no_input",
+      "reason": "the piezo constants from the prior project are measured numbers that go through the librarian at E3, not into code (1b downgrade); same measurement, same route; no stage velocity has been measured here",
+      "missing": [
+        "piezo_bandwidth",
+        "piezo_settling_time",
+        "stage_max_velocity"
+      ]
+    },
+    {
+      "inequality": "power_within_safety",
+      "parameter": "total_optical_power",
+      "state": "abstained",
+      "kind": "no_input",
+      "reason": "envelope/safety.json does not exist; it is policy a person writes after confirming it physically (2.1 rule 7)",
+      "missing": [
+        "safety_power_limit"
+      ]
+    }
+  ],
+  "numbers": [],
+  "kb_refs": [
+    {
+      "entry_id": "lab_ambient_temperature",
+      "grade": "E3",
+      "kb_version": "kbv-31456a00fae4",
+      "claim": "The laboratory's ambient temperature is 20 degrees Celsius, read off a thermometer by the operator. It is a reading and not a setpoint, and it is the room's rather than the sample's -- which is what m"
+    },
+    {
+      "entry_id": "piezo_x_ramp_is_a_staircase_of_position_targets_read_back",
+      "grade": "E3",
+      "kb_version": "kbv-31456a00fae4",
+      "claim": "The bench's constant-speed ramp of the NanoBench piezo stage is made in software, not by the controller's hardware waveform generator: do_ramp in automeasure's connect/piezo_sine.py sends ordinary pos"
+    },
+    {
+      "entry_id": "water_viscosity_293k",
+      "grade": "E3",
+      "kb_version": "kbv-31456a00fae4",
+      "claim": "Dynamic viscosity of pure water near 293 K is of order one millipascal second, and it changes by roughly two percent per kelvin in that neighbourhood."
+    }
+  ],
+  "kb_gaps": [
+    {
+      "gap_id": "drag_run_speed_and_pixel_scale_unchecked_absent",
+      "observable": "drag_run_speed_and_pixel_scale_unchecked",
+      "kind": "absent",
+      "searched": [
+        "kb_query(observable=drag_run_speed_and_pixel_scale_unchecked, caller_id=mic-20261109-001:v1:widefield_side:a7, kb_version=kbv-31456a00fae4) -> absent, searched ['kb/entries', 'kb/exports']"
+      ],
+      "kb_version": "kbv-31456a00fae4",
+      "asked_by": "mic-20261109-001:v1:widefield_side:a7",
+      "asked_at": "2026-11-10T03:51:11+00:00",
+      "near_names": []
+    },
+    {
+      "gap_id": "localisation_error",
+      "observable": "localisation_error",
+      "kind": "absent",
+      "searched": [
+        "kb_query(observable=localisation_error, caller_id=mic-20261109-001:v1:widefield_side:a7, kb_version=kbv-31456a00fae4) -> absent, searched ['kb/entries', 'kb/exports']"
+      ],
+      "kb_version": "kbv-31456a00fae4",
+      "asked_by": "mic-20261109-001:v1:widefield_side:a7",
+      "asked_at": "2026-11-10T03:50:57+00:00",
+      "near_names": []
+    },
+    {
+      "gap_id": "piezo_bandwidth_absent",
+      "observable": "piezo_bandwidth",
+      "kind": "absent",
+      "searched": [
+        "kb_query(observable=piezo_bandwidth, caller_id=mic-20261109-001:v1:widefield_side:a7, kb_version=kbv-31456a00fae4) -> absent, searched ['kb/entries', 'kb/exports']"
+      ],
+      "kb_version": "kbv-31456a00fae4",
+      "asked_by": "mic-20261109-001:v1:widefield_side:a7",
+      "asked_at": "2026-11-10T03:51:09+00:00",
+      "near_names": []
+    },
+    {
+      "gap_id": "piezo_settling_time_absent",
+      "observable": "piezo_settling_time",
+      "kind": "absent",
+      "searched": [
+        "kb_query(observable=piezo_settling_time, caller_id=mic-20261109-001:v1:widefield_side:a7, kb_version=kbv-31456a00fae4) -> absent, searched ['kb/entries', 'kb/exports']"
+      ],
+      "kb_version": "kbv-31456a00fae4",
+      "asked_by": "mic-20261109-001:v1:widefield_side:a7",
+      "asked_at": "2026-11-10T03:51:10+00:00",
+      "near_names": []
+    },
+    {
+      "gap_id": "stage_max_velocity_absent",
+      "observable": "stage_max_velocity",
+      "kind": "absent",
+      "searched": [
+        "kb_query(observable=stage_max_velocity, caller_id=mic-20261109-001:v1:widefield_side:a7, kb_version=kbv-31456a00fae4) -> absent, searched ['kb/entries', 'kb/exports']"
+      ],
+      "kb_version": "kbv-31456a00fae4",
+      "asked_by": "mic-20261109-001:v1:widefield_side:a7",
+      "asked_at": "2026-11-10T03:51:09+00:00",
+      "near_names": []
+    },
+    {
+      "gap_id": "stand_z_to_glass_height_2957_5_absent",
+      "observable": "stand_z_to_glass_height_2957_5",
+      "kind": "absent",
+      "searched": [
+        "kb_query(observable=stand_z_to_glass_height_2957_5, caller_id=mic-20261109-001:v1:widefield_side:a7, kb_version=kbv-31456a00fae4) -> absent, searched ['kb/entries', 'kb/exports']"
+      ],
+      "kb_version": "kbv-31456a00fae4",
+      "asked_by": "mic-20261109-001:v1:widefield_side:a7",
+      "asked_at": "2026-11-10T03:51:11+00:00",
+      "near_names": []
+    },
+    {
+      "gap_id": "trap_stiffness",
+      "observable": "trap_stiffness",
+      "kind": "absent",
+      "searched": [
+        "kb_query(observable=trap_stiffness, caller_id=mic-20261109-001:v1:widefield_side:a7, kb_version=kbv-31456a00fae4) -> absent, searched ['kb/entries', 'kb/exports']"
+      ],
+      "kb_version": "kbv-31456a00fae4",
+      "asked_by": "mic-20261109-001:v1:widefield_side:a7",
+      "asked_at": "2026-11-10T03:50:56+00:00",
+      "near_names": []
+    },
+    {
+      "gap_id": "working_height",
+      "observable": "working_height_above_coverslip",
+      "kind": "absent",
+      "searched": [
+        "kb_query(observable=working_height_above_coverslip, caller_id=mic-20261109-001:v1:widefield_side:a7, kb_version=kbv-31456a00fae4) -> absent, searched ['kb/entries', 'kb/exports']"
+      ],
+      "kb_version": "kbv-31456a00fae4",
+      "asked_by": "mic-20261109-001:v1:widefield_side:a7",
+      "asked_at": "2026-11-10T03:50:57+00:00",
+      "near_names": []
+    }
+  ],
+  "degraded": [],
+  "note": "",
+  "abstain_reason": "Every inequality this axis owns abstained, each for its own reason; the ledger carries them one by one rather than collapsing them into this sentence."
+}

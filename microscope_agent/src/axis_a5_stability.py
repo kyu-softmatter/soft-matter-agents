@@ -123,6 +123,9 @@ OWNED = (
 )
 
 GAP_IDS = {
+    # Added 2026-11-09 for mic-20261109-001: names the drag-offset question asked that the earlier
+    # questions did not. Each answered absent; the id keeps the observable it was asked under.
+    "drift": "drift_absent",
     "drift_rate": "focus_drift_rate_absent",
     "settling_time": "mechanical_settling_time_absent",
 }
