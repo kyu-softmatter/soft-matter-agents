@@ -204,12 +204,54 @@ class Screening:
     cap_resolved_by: str | None = None
     preference_honoured: str | None = None
     preference_refused: list[dict] = field(default_factory=list)
+    excluded_by_person: list[dict] = field(default_factory=list)
     undiscriminating: list[str] = field(default_factory=list)
     degraded: list[str] = field(default_factory=list)
 
     @property
     def refused(self) -> bool:
         return not self.candidates
+
+
+def read_exclusions(goal: dict, by_id: dict[str, dict]) -> list[dict]:
+    """The person's `declared_exclusions`, read from THIS goal and nowhere else (card 039).
+
+    An exclusion removes a configuration from scope for this goal. It is the
+    person's decision, not a finding about the instrument, so it is kept apart
+    from `rejected`, never counts against the cap, and gets no caller_id. A
+    later goal inherits none of it: only the goal being screened is read.
+
+    A shape that cannot be read, or an exclusion naming something the
+    capability table does not hold, stops the screen the way a malformed
+    preference does: a card excluding a configuration that does not exist is a
+    card to fix, and quietly ignoring it would send a fan-out down a path the
+    person meant to close.
+    """
+    raw = goal.get("declared_exclusions")
+    if raw is None:
+        return []
+    if not isinstance(raw, list) or not all(isinstance(x, dict) for x in raw):
+        raise ScreeningError(
+            f"the goal card's declared_exclusions is {raw!r}; it must be a list of "
+            "items with configuration, by, on and why"
+        )
+    out: list[dict] = []
+    seen: set[str] = set()
+    for item in raw:
+        missing = [k for k in ("configuration", "by", "on", "why") if not item.get(k)]
+        if missing:
+            raise ScreeningError(f"a declared_exclusions item {item!r} lacks {', '.join(missing)}")
+        name = item["configuration"]
+        if name not in by_id:
+            raise ScreeningError(
+                f"declared_exclusions names {name!r}, which is not a configuration in the "
+                "capability table; the card is the thing to fix"
+            )
+        if name in seen:
+            continue
+        seen.add(name)
+        out.append({"config": name, "by": item["by"], "on": item["on"], "why": item["why"]})
+    return out
 
 
 def screen(goal: dict, capabilities: dict | None = None) -> Screening:
@@ -231,6 +273,8 @@ def screen(goal: dict, capabilities: dict | None = None) -> Screening:
     by_id = {c["config"]: c for c in capabilities.get("configurations", [])}
     candidates: list[Candidate] = []
     rejected: list[Rejection] = []
+    excluded = read_exclusions(goal, by_id)
+    excluded_ids = {e["config"] for e in excluded}
 
     if observable not in vocabulary:
         # Populated means absence is a real answer; provisional means the name
@@ -242,9 +286,15 @@ def screen(goal: dict, capabilities: dict | None = None) -> Screening:
                   if status == "populated" else
                   "the vocabulary is provisional and has not named it yet, which is undecided rather than impossible")
         pinned, pin_source = pin_kb_version()
-        return Screening(observable, [], [Rejection("(vocabulary)", reason)], pinned, cap, pin_source)
+        return Screening(observable, [], [Rejection("(vocabulary)", reason)], pinned, cap, pin_source,
+                         excluded_by_person=excluded)
 
     for config_id in sorted(by_id):
+        if config_id in excluded_ids:
+            # Taken out before screening: not screened, not counted against the
+            # cap, not rejected (a rejection is a finding about the instrument,
+            # and this is the person's decision), and no caller_id follows.
+            continue
         configuration = by_id[config_id]
         role = configuration.get("role", "imaging")
         produces = produced_ids(configuration)
@@ -282,7 +332,8 @@ def screen(goal: dict, capabilities: dict | None = None) -> Screening:
         ))
 
     pinned, pin_source = pin_kb_version()
-    result = Screening(observable, candidates, rejected, pinned, cap, pin_source)
+    result = Screening(observable, candidates, rejected, pinned, cap, pin_source,
+                       excluded_by_person=excluded)
     if pin_source != "envelope" and not librarian_service_available():
         # Keyed on a missing kb_version this said the opposite of the truth: a
         # store that read fine left degraded empty, which is the claim that the
@@ -445,6 +496,8 @@ def apply_preference(result: Screening, goal: dict, by_id: dict[str, dict]) -> N
             result.preference_honoured = name
             return
         reason = next((r.reason for r in result.rejected if r.config == name), None)
+        if reason is None and name in {e["config"] for e in result.excluded_by_person}:
+            reason = "the person excluded it for this goal (declared_exclusions); a preference cannot bring it back"
         if reason is None:
             reason = "not a configuration in the capability table"
         result.preference_refused.append({"config": name, "reason": reason})
@@ -520,6 +573,7 @@ def to_configs(result: Screening, goal: dict, qid: str, revision: int = 1) -> di
         "cap_resolved_by": result.cap_resolved_by,
         "preference_honoured": result.preference_honoured,
         "preference_refused": result.preference_refused,
+        **({"excluded_by_person": result.excluded_by_person} if result.excluded_by_person else {}),
         "priority_terms_not_evaluable_here": result.undiscriminating,
         "fan_out": (fan_out(result, qid, revision=revision)
                     if not result.cap_unresolved and result.candidates else []),
@@ -528,12 +582,20 @@ def to_configs(result: Screening, goal: dict, qid: str, revision: int = 1) -> di
                              "no lessons (P16). The kb_version above is a pin and not an input to the screen: "
                              f"it was read from {'microscope_agent/envelope/snapshot.json' if result.pin_source == 'envelope' else 'librarian_agent/kb/index.json'}, "
                              f"which is {'a committed published export this agent copied' if result.pin_source == 'envelope' else 'the store working tree and may name a version the service cannot answer'}"),
-        **({"preference_is_not_evidence":
-            "a human tie-break settles which capable configuration to spend the "
-            "fan-out on and justifies nothing in the plan: no grade, no number, "
-            "not an assumption, and S4 may not cite it. The reason for this pick "
-            "was not given, and none was invented (4.5.1 c)."}
-           if result.preference_honoured else {}),
+        **({"preference_is_not_evidence": " ".join(
+            ([
+                "a human tie-break settles which capable configuration to spend the "
+                "fan-out on and justifies nothing in the plan: no grade, no number, "
+                "not an assumption, and S4 may not cite it. The reason for this pick "
+                "was not given, and none was invented (4.5.1 c)."
+            ] if result.preference_honoured else []) +
+            ([
+                "A declared exclusion is the person's decision about this goal and "
+                "says nothing about the excluded configuration's merits: it raises "
+                "and lowers no grade, supports no number, and S4 may not cite it. "
+                "It is recorded under excluded_by_person and not under rejected."
+            ] if result.excluded_by_person else []))}
+           if (result.preference_honoured or result.excluded_by_person) else {}),
     }
 
 
