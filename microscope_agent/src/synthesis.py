@@ -100,6 +100,13 @@ def load_fanout(qid: str) -> tuple[dict, dict, dict[str, dict[str, dict]]]:
         if held is None or card.get("revision", 1) > held.get("revision", 1):
             card["__path"] = str(path.relative_to(REPO))
             slot[card["axis"]] = card
+    # A CONFIGURATION THE PERSON EXCLUDED IS NOT COMBINED. Its axis cards stay on
+    # disk as the record, but S3.0's fan_out no longer issues ids for it, so a
+    # goal revision that excluded it must not have it come back through the
+    # folder (task 107). Only configurations named in `excluded_by_person` are
+    # dropped; any other card with no fan_out row is left as it was found.
+    for row in configs.get("excluded_by_person", []) or []:
+        by_config.pop(row.get("config"), None)
     if not by_config:
         raise SynthesisError(f"no axis cards under {folder}; S3 has not run")
     return goal, configs, by_config

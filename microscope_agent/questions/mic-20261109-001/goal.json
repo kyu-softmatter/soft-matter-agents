@@ -1,13 +1,13 @@
 {
   "card": "goal",
   "schema_version": "0.1",
-  "id": "goal-mic-20261109-001-r2",
+  "id": "goal-mic-20261109-001-r3",
   "qid": "mic-20261109-001",
   "thread": "solo-mic-20261109-001",
   "round": 0,
-  "revision": 2,
+  "revision": 3,
   "author": "microscope_agent",
-  "created_at": "2026-11-10T02:30:00Z",
+  "created_at": "2026-11-10T09:00:00Z",
   "status": "VALIDATED",
   "purpose": "characterize",
   "intent": "confirm",
@@ -49,6 +49,12 @@
       "by": "Widefield, as today",
       "on": "2026-11-09",
       "why": "The person picked 'Widefield, as today' from the options shown (a selected option, not typed words), committed verbatim at 81ab2724, docs/ideas/20261109-scope.md, I-20261109-scope-07. Today's runs used the Aura green line with the red camera. Confocal is therefore out of scope for this goal."
+    },
+    {
+      "configuration": "widefield_inline",
+      "by": "Side path, no DMD",
+      "on": "2026-11-10",
+      "why": "The person picked 'Side path, no DMD' from the options shown ('Through the DMD' / 'Side path, no DMD' / 'Not sure'), a selected option and not typed words, committed verbatim at b5d0dc00, docs/ideas/20261110-scope.md, I-20261110-scope-01. They were asked in terms of the path through the DMD against the side path with no patterning. Reading that as excluding widefield_inline for this goal is the manager's reading (task 107), not the person's words."
     }
   ],
   "requested_by": "human",
@@ -56,7 +62,9 @@
   "assumptions": [],
   "kb_refs": [],
   "kb_gaps": [],
-  "degraded": ["librarian_agent"],
+  "degraded": [
+    "librarian_agent"
+  ],
   "constraint_notes": [
     "WHAT IS ASKED. The person, in the bench session on 2026-11-09, asked for the drag on an optically trapped bead to be measured against height above the glass, so as to find how much the wall changes it and the height above which it stops mattering. Purpose 'Quantify the wall effect'; accuracy 'Within about 10 %'; if two goals conflict, 'Number of heights' gives way first. Verbatim and committed at ac871bda.",
     "WHAT GIVES WAY FIRST. Fewer heights is the allowed cost: if time, bead life or trap stability cannot buy the accuracy at every height, drop heights and keep the 10 % at the ones that remain. It is a priority between two goals of this question, not a field the contract has a place for, so it is carried in this note and S4 reads it here.",
@@ -65,6 +73,7 @@
     "THE SAMPLE. The person's bench note: one bead, about 5 um, material and dye unknown. The store holds a measured 5 um tracer_diameter, and the person has not said today's bead is from that bottle, so it is not cited until they say so. Whether the bead fluoresces under the Aura green line is the person's 2026-11-06 statement (excites near 488 nm, emits near 520, unconfirmed) and is graded E5 above.",
     "CONTEXT, NOT INPUT. Today's bench numbers (drag at four heights, stiffness near 3.1 pN/um, the heating correction, the free-water drag and wall formula from memory) came from the bench session without a source or grade. They enter nothing here: no number on this card is copied from them, and every value the plan uses has to come from the store or be named as a gap. What the bench numbers legitimately do is show the question is askable on this instrument, and they are the data a later comparison would be made against.",
     "REVISION 2 (2026-11-09). The person's configuration pick, 'Widefield, as today', is encoded as declared_exclusions for transmitted and confocal. The manager's reading, which is the manager's and not the person's, is that the pick covers BOTH widefield configurations with no order between them, because the device table leaves open whether widefield_source_a is the inline or the side-coupled branch. So no configuration_preference is written: an order would be a choice between the two paths that the person never made. An exclusion is the person's decision about this goal and says nothing about the excluded configurations' merits; it raises and lowers no grade, and S4 may not cite it. Nothing else on the card changed from revision 1 (kept as v1_goal.json).",
+    "REVISION 3 (2026-11-10). The person's answer 'Side path, no DMD' (I-20261110-scope-01, b5d0dc00) is encoded as a third declared exclusion, widefield_inline, so one candidate is left, widefield_side. As with revision 2 it is a scope decision about this goal: it says nothing of the excluded configuration's merits, raises and lowers no grade, and S4 may not cite it. Nothing else on the card changed from revision 2 (kept as v2_goal.json). The seven axis cards under revision 2 stay as made: the widefield_side cards were issued under revision 2 and nothing they asked has changed.",
     "DEGRADED UNTIL THE SERVICE ANSWERS. degraded names the librarian now because nothing has been asked yet. It is emptied only by the axis cards that carry served answers, and the kb_refs and kb_gaps of this card are filled from the same queries."
   ]
 }

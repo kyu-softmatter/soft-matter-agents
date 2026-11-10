@@ -1,0 +1,21 @@
+{
+  "artifact": "findings",
+  "schema_version": "0.1",
+  "seat": "microscope-scope-20261105-3",
+  "on": "2026-11-10",
+  "delivered_to": "librarian_agent",
+  "items": [
+    {
+      "id": "aura_is_on_the_side_coupled_widefield_path_not_the_dmd",
+      "fact": "Asked which of the microscope's two widefield light paths the Aura III is on, the person chose 'Side path, no DMD' from the options shown ('Through the DMD' / 'Side path, no DMD' / 'Not sure'). The question as put described one path as going through the patterned-light device (the DMD) and the other as coming in from the side with no patterning. So the Aura III, the source of the green line the 2026-11-09 drag runs used, is on the side path and not on the path through the DMD.",
+      "kind": "person_statement",
+      "how": "Chosen by the person in the microscope manager's window around midnight between 2026-11-09 and 2026-11-10 and committed verbatim by the intake seat as a selected option, not typed words. The person was asked in terms of the DMD path against the side path with no patterning. They were not asked 'back port' against 'side-coupled', and not which of widefield_source_a and widefield_source_b it is. Reading 'side path, no DMD' as the device table's side-coupled branch is the microscope manager's reading and not the person's words. Nothing was measured and nothing was run.",
+      "source": {
+        "type": "person",
+        "recorded_at": "docs/ideas/20261110-scope.md, I-20261110-scope-01 (commit b5d0dc00)"
+      },
+      "for_store": true,
+      "note": "Bears on the open gap lapp_branch_assignment in the device table (which widefield engine is inline and which is side-coupled): the device table could not distinguish the two sources from the prior project's own measurement, and the bench record of the Aura's set-up (light path 4-L100, turret 1 state 0 Empty, both turret shutters open) does not name a branch either. No grade is written here. Whether widefield_source_b is the Aura, and whether the side-coupled configuration's device list needs changing, are the librarian's to rule; this seat edited neither capabilities/ nor the device table. For mic-20261109-001 the microscope seat plans on widefield_side (goal revision 3, declared exclusion of widefield_inline); that is a scope decision recorded on the goal and is not evidence."
+    }
+  ]
+}

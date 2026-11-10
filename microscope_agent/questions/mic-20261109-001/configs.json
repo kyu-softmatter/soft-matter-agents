@@ -2,29 +2,13 @@
   "artifact": "screening",
   "schema_version": "0.1",
   "qid": "mic-20261109-001",
-  "goal_id": "goal-mic-20261109-001-r2",
-  "goal_revision": 2,
+  "goal_id": "goal-mic-20261109-001-r3",
+  "goal_revision": 3,
   "stage": "S3.0",
   "observable": "trapped_particle_drag_offset",
   "kb_version": "kbv-31456a00fae4",
   "cap": 3,
   "candidates": [
-    {
-      "config": "widefield_inline",
-      "optical_path": "widefield_inline",
-      "devices": [
-        "stand_ti2e",
-        "confocal_csuw1",
-        "camera_red",
-        "camera_blue",
-        "widefield_source_a",
-        "dmd"
-      ],
-      "composed_with": [
-        "trapping"
-      ],
-      "grounds": "declares 'trapped_particle_drag_offset', composed with trapping"
-    },
     {
       "config": "widefield_side",
       "optical_path": "widefield_side",
@@ -63,52 +47,16 @@
       "by": "Widefield, as today",
       "on": "2026-11-09",
       "why": "The person picked 'Widefield, as today' from the options shown (a selected option, not typed words), committed verbatim at 81ab2724, docs/ideas/20261109-scope.md, I-20261109-scope-07. Today's runs used the Aura green line with the red camera. Confocal is therefore out of scope for this goal."
+    },
+    {
+      "config": "widefield_inline",
+      "by": "Side path, no DMD",
+      "on": "2026-11-10",
+      "why": "The person picked 'Side path, no DMD' from the options shown ('Through the DMD' / 'Side path, no DMD' / 'Not sure'), a selected option and not typed words, committed verbatim at b5d0dc00, docs/ideas/20261110-scope.md, I-20261110-scope-01. They were asked in terms of the path through the DMD against the side path with no patterning. Reading that as excluding widefield_inline for this goal is the manager's reading (task 107), not the person's words."
     }
   ],
   "priority_terms_not_evaluable_here": [],
   "fan_out": [
-    {
-      "caller_id": "mic-20261109-001:v1:widefield_inline:a1",
-      "config": "widefield_inline",
-      "axis": "a1",
-      "kb_version": "kbv-31456a00fae4"
-    },
-    {
-      "caller_id": "mic-20261109-001:v1:widefield_inline:a2",
-      "config": "widefield_inline",
-      "axis": "a2",
-      "kb_version": "kbv-31456a00fae4"
-    },
-    {
-      "caller_id": "mic-20261109-001:v1:widefield_inline:a3",
-      "config": "widefield_inline",
-      "axis": "a3",
-      "kb_version": "kbv-31456a00fae4"
-    },
-    {
-      "caller_id": "mic-20261109-001:v1:widefield_inline:a4",
-      "config": "widefield_inline",
-      "axis": "a4",
-      "kb_version": "kbv-31456a00fae4"
-    },
-    {
-      "caller_id": "mic-20261109-001:v1:widefield_inline:a5",
-      "config": "widefield_inline",
-      "axis": "a5",
-      "kb_version": "kbv-31456a00fae4"
-    },
-    {
-      "caller_id": "mic-20261109-001:v1:widefield_inline:a6",
-      "config": "widefield_inline",
-      "axis": "a6",
-      "kb_version": "kbv-31456a00fae4"
-    },
-    {
-      "caller_id": "mic-20261109-001:v1:widefield_inline:a7",
-      "config": "widefield_inline",
-      "axis": "a7",
-      "kb_version": "kbv-31456a00fae4"
-    },
     {
       "caller_id": "mic-20261109-001:v1:widefield_side:a1",
       "config": "widefield_side",
