@@ -413,6 +413,18 @@ Conditions, verbatim:
 
 > Ruled TRANSFER under 10.2.1 and passed 10.3 rule 1, so it caps at E3 -- a run taken in another project is not a run taken here. 10.2's hardware-control-path row is open and says in its own rule that it does not wait for envelope/, because wrapping a control path needs no safety limit. Slot: O1 preflight and the orchestrator, both of which move Z. It carries no number and no limit -- a direction is not a permission. It is transferred BECAUSE it replaced a guess that ran the other way: the earlier reading had been that larger Z was retracted, taken from the fact that one rotation at a high Z broke nothing, and under the measured convention that rotation drove the incoming lens millimetres PAST the sample plane, so nothing broke because nothing was in the way. Anyone following the old guess would have driven the objective toward the coverslip believing they were retracting. The source document's own open-questions list still says this direction is unmeasured and calls it the most consequential gap in the document; the body of the same document records the measurement two days later. The list is stale, not the measurement -- see the pfs_offset_sign_unmeasured gap for the direction that really is still open.
 
+### [aura_is_on_the_widefield_path_with_no_dmd_by_the_persons_choice](../entries/aura_is_on_the_widefield_path_with_no_dmd_by_the_persons_choice.json)
+
+Asked which of the microscope's two widefield light paths the Aura III is on, one through the patterned-light device (the DMD) and one coming in from the side with no patterning, the person chose 'Side path, no DMD'. The other options shown were 'Through the DMD' and 'Not sure'. So by the person's choice the Aura III is not on the path through the DMD.
+
+Identifiers: none
+
+How it is known: recalled or assumed; the person's recollection (E5 · operator_recall:kyuhwan_20261110_aura_side_path).
+
+Conditions, verbatim:
+
+> THE PERSON'S CHOICE, committed verbatim in docs/ideas/20261110-scope.md as I-20261110-scope-01 (commit b5d0dc00): 'Side path, no DMD', a selected option and not typed words, with no note added. THE QUESTION WAS DMD PATH AGAINST SIDE PATH WITH NO PATTERNING. The person was not asked which channel id is the Aura, which of widefield_source_a and widefield_source_b it is, or back port against side-coupled. THREE READINGS ARE NOT THE PERSON'S AND THE ENTRY DOES NOT HIDE THEM: that the DMD path is the device table's inline branch (the table says the DMD is mounted on the inline branch only, and that prior-project record is another bench's), that the side path with no patterning is the table's side-coupled branch, and that the Aura is therefore widefield_source_b. The first two are the microscope manager's reading and the third follows only from them plus an unsettled channel assignment. NOT ESTABLISHED: whether the Spectra III is on the path through the DMD (the prior project's Spectra -\> DMD -\> sample is another bench's and is entered nowhere as this bench's); which channel id is the Aura. NOTHING WAS MEASURED OR RUN, so this is weaker than the test the gap lapp_branch_assignment names (block one engine, switch the branch, see which state goes dark; or pattern with the DMD and see which engine's light carries it). It is consistent with lapp_state_1_brings_the_aura_to_the_sample and does not add to it: that entry says which Lapp state the Aura needs, this one says which kind of path. The microscope seat's plan of mic-20261109-001 on widefield_side is a scope decision on its goal and is not evidence of this. Slot: the Lapp branch assignment for a widefield plan (microscope task 107). Delivered as item aura_is_on_the_side_coupled_widefield_path_not_the_dmd of microscope_agent/findings/microscope-scope-20261105-3-20261110.json at 67fa3ae0 (task 068); this seat read the cited lines at b5d0dc00.
+
 ### [stuck_beads_in_focus_at_stand_z_2957_5_um](../entries/stuck_beads_in_focus_at_stand_z_2957_5_um.json)
 
 The person states that beads stuck on the glass were in focus, at the bead middle and not at the glass surface, at a Z of 2957.5 um, on the same coverslip as the 2026-11-09 drag runs. Asked which Z it is, the person said it is the stand Z. This is a stand focus-drive position at which the middle of a stuck bead was in focus. It is not the height of anything above the glass.
@@ -448,4 +460,4 @@ None.
 
 ---
 
-Generated from the knowledge store at kbv-31456a00fae4. Do not edit by hand: correct the store and regenerate.
+Generated from the knowledge store at kbv-1fc8d8fe7d2a. Do not edit by hand: correct the store and regenerate.

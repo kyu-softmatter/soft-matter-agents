@@ -75,6 +75,18 @@
    "type": "about"
   },
   {
+   "from": "entry:aura_is_on_the_widefield_path_with_no_dmd_by_the_persons_choice",
+   "stated_by": "aura_is_on_the_widefield_path_with_no_dmd_by_the_persons_choice",
+   "to": "page:device_lapp_branch",
+   "type": "about"
+  },
+  {
+   "from": "entry:aura_is_on_the_widefield_path_with_no_dmd_by_the_persons_choice",
+   "stated_by": "aura_is_on_the_widefield_path_with_no_dmd_by_the_persons_choice",
+   "to": "page:device_stand_ti2e",
+   "type": "about"
+  },
+  {
    "from": "entry:bangs_flash_red_emission_peak",
    "stated_by": "bangs_flash_red_emission_peak",
    "to": "page:quantity_emission_peak_wavelength",
@@ -2949,8 +2961,8 @@
    "type": "supports"
   }
  ],
- "footer": "Generated from the knowledge store at kbv-31456a00fae4. Do not edit by hand: correct the store and regenerate.",
- "kb_version": "kbv-31456a00fae4",
+ "footer": "Generated from the knowledge store at kbv-1fc8d8fe7d2a. Do not edit by hand: correct the store and regenerate.",
+ "kb_version": "kbv-1fc8d8fe7d2a",
  "nodes": [
   {
    "grade": "E3",
@@ -3020,6 +3032,13 @@
    "id": "entry:aura_green_intensity_runs_to_1000",
    "kind": "entry",
    "source": "measured:run-20260924-002",
+   "status": "current"
+  },
+  {
+   "grade": "E5",
+   "id": "entry:aura_is_on_the_widefield_path_with_no_dmd_by_the_persons_choice",
+   "kind": "entry",
+   "source": "operator_recall:kyuhwan_20261110_aura_side_path",
    "status": "current"
   },
   {
@@ -5631,7 +5650,7 @@
     "E2": 0,
     "E3": 1,
     "E4": 0,
-    "E5": 0
+    "E5": 1
    },
    "disputed": 0,
    "id": "page:device_lapp_branch",
@@ -5774,7 +5793,7 @@
     "E2": 0,
     "E3": 13,
     "E4": 0,
-    "E5": 1
+    "E5": 2
    },
    "disputed": 0,
    "id": "page:device_stand_ti2e",

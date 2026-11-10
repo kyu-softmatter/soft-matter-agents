@@ -6,8 +6,8 @@ Generated from the store; cite the entries, as `kb:<entry_id>`, not this page.
 
 ## The store
 
-- version: kbv-31456a00fae4
-- entries: 354
+- version: kbv-1fc8d8fe7d2a
+- entries: 355
 - device pages: 28
 - quantity pages: 37
 - observable pages: 17
@@ -36,7 +36,7 @@ Generated from the store; cite the entries, as `kb:<entry_id>`, not this page.
 - [filter_wheel_em1](../wiki/device_filter_wheel_em1.md) (1 entries)
 - [filter_wheel_em2](../wiki/device_filter_wheel_em2.md) (1 entries)
 - [intermediate_magnification](../wiki/device_intermediate_magnification.md) (1 entries)
-- [lapp_branch](../wiki/device_lapp_branch.md) (3 entries)
+- [lapp_branch](../wiki/device_lapp_branch.md) (4 entries)
 - [laser_combiner](../wiki/device_laser_combiner.md) (30 entries)
 - [laser_shutter](../wiki/device_laser_shutter.md) (4 entries)
 - [light_path_port](../wiki/device_light_path_port.md) (3 entries)
@@ -47,7 +47,7 @@ Generated from the store; cite the entries, as `kb:<entry_id>`, not this page.
 - [optical_tweezers](../wiki/device_optical_tweezers.md) (58 entries)
 - [pfs](../wiki/device_pfs.md) (2 entries)
 - [piezo_stage](../wiki/device_piezo_stage.md) (26 entries)
-- [stand_ti2e](../wiki/device_stand_ti2e.md) (18 entries)
+- [stand_ti2e](../wiki/device_stand_ti2e.md) (19 entries)
 - [temperature_stage](../wiki/device_temperature_stage.md) (1 entries)
 - [z_drive](../wiki/device_z_drive.md) (2 entries)
 
@@ -158,4 +158,4 @@ Generated from the store; cite the entries, as `kb:<entry_id>`, not this page.
 
 ---
 
-Generated from the knowledge store at kbv-31456a00fae4. Do not edit by hand: correct the store and regenerate.
+Generated from the knowledge store at kbv-1fc8d8fe7d2a. Do not edit by hand: correct the store and regenerate.

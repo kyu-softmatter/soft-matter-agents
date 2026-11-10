@@ -359,10 +359,11 @@ Generated from the store; cite the entries, as `kb:<entry_id>`, not this page.
 | [trap_laser_power_at_sample_1064nm_60x_80pct_rough](../entries/trap_laser_power_at_sample_1064nm_60x_80pct_rough.json) | computed from other values | E4 · computed:power_scaled_by_objective_transmittance_band | current | [device optical_tweezers](../wiki/device_optical_tweezers.md), [quantity illumination_power](../wiki/quantity_illumination_power.md) |
 | [working_distance_is_measured_to_the_coverslip](../entries/working_distance_is_measured_to_the_coverslip.json) | computed from other values | E4 · computed:working_distance_versus_coverslip | current | [device nosepiece](../wiki/device_nosepiece.md) |
 
-## Recalled or assumed (E5): 19 entries
+## Recalled or assumed (E5): 20 entries
 
 | entry | source kind | grade and source as recorded | status | subject pages |
 |---|---|---|---|---|
+| [aura_is_on_the_widefield_path_with_no_dmd_by_the_persons_choice](../entries/aura_is_on_the_widefield_path_with_no_dmd_by_the_persons_choice.json) | the person's recollection | E5 · operator_recall:kyuhwan_20261110_aura_side_path | current | [device lapp_branch](../wiki/device_lapp_branch.md), [device stand_ti2e](../wiki/device_stand_ti2e.md) |
 | [emission_wheel_camera_mapping](../entries/emission_wheel_camera_mapping.json) | the person's recollection | E5 · operator_recall:kyuhwan_20260917 | current | [device camera_blue](../wiki/device_camera_blue.md), [device camera_red](../wiki/device_camera_red.md), [device filter_wheel_em1](../wiki/device_filter_wheel_em1.md), [device filter_wheel_em2](../wiki/device_filter_wheel_em2.md) |
 | [filter_turret_shutters_close_at_state_0](../entries/filter_turret_shutters_close_at_state_0.json) | the person's recollection | E5 · operator_recall:kyuhwan_20261004 | current | [device filter_turret_1](../wiki/device_filter_turret_1.md), [device filter_turret_2](../wiki/device_filter_turret_2.md) |
 | [focus_metrics_peak_at_best_focus](../entries/focus_metrics_peak_at_best_focus.json) | an assumption | E5 · assumed:dino-autofocus@fa9790378ea3f06e94b933a2fb65219322f6702a | current | none; [unfiled entries](../wiki/unfiled.md) |
@@ -385,4 +386,4 @@ Generated from the store; cite the entries, as `kb:<entry_id>`, not this page.
 
 ---
 
-Generated from the knowledge store at kbv-31456a00fae4. Do not edit by hand: correct the store and regenerate.
+Generated from the knowledge store at kbv-1fc8d8fe7d2a. Do not edit by hand: correct the store and regenerate.

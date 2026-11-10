@@ -58,6 +58,18 @@ Conditions, verbatim:
 
 > The person's reading and observation on the evening of 2026-09-24, recorded verbatim in commit cd09784's message. About the INTEGER 1: branch_selector_is_pinned_by_integer_not_label holds that this selector's labels were inverted relative to its positions on the prior bench, so the label is given only as what the device reports there. Consistent with run-20260924-002, where the Aura lit the particles while LappMainBranch1 read back 1 (stand_state_read_20260924_20x_in_place). NOT established: what the other positions route; whether the Spectra III also reaches the sample in State 1; which of the device table's widefield_source_a and widefield_source_b is the Aura. Neither observation blocked one engine, which is the decisive test the lapp_branch_assignment gap names, so this narrows that gap and does not close it. Delivered as item lapp_main_branch_state_1_is_the_aura_iii_position of microscope_agent/findings/microscope-20260924-5-20260924.json at cd09784 (card 046).
 
+### [aura_is_on_the_widefield_path_with_no_dmd_by_the_persons_choice](../entries/aura_is_on_the_widefield_path_with_no_dmd_by_the_persons_choice.json)
+
+Asked which of the microscope's two widefield light paths the Aura III is on, one through the patterned-light device (the DMD) and one coming in from the side with no patterning, the person chose 'Side path, no DMD'. The other options shown were 'Through the DMD' and 'Not sure'. So by the person's choice the Aura III is not on the path through the DMD.
+
+Identifiers: none
+
+How it is known: recalled or assumed; the person's recollection (E5 · operator_recall:kyuhwan_20261110_aura_side_path).
+
+Conditions, verbatim:
+
+> THE PERSON'S CHOICE, committed verbatim in docs/ideas/20261110-scope.md as I-20261110-scope-01 (commit b5d0dc00): 'Side path, no DMD', a selected option and not typed words, with no note added. THE QUESTION WAS DMD PATH AGAINST SIDE PATH WITH NO PATTERNING. The person was not asked which channel id is the Aura, which of widefield_source_a and widefield_source_b it is, or back port against side-coupled. THREE READINGS ARE NOT THE PERSON'S AND THE ENTRY DOES NOT HIDE THEM: that the DMD path is the device table's inline branch (the table says the DMD is mounted on the inline branch only, and that prior-project record is another bench's), that the side path with no patterning is the table's side-coupled branch, and that the Aura is therefore widefield_source_b. The first two are the microscope manager's reading and the third follows only from them plus an unsettled channel assignment. NOT ESTABLISHED: whether the Spectra III is on the path through the DMD (the prior project's Spectra -\> DMD -\> sample is another bench's and is entered nowhere as this bench's); which channel id is the Aura. NOTHING WAS MEASURED OR RUN, so this is weaker than the test the gap lapp_branch_assignment names (block one engine, switch the branch, see which state goes dark; or pattern with the DMD and see which engine's light carries it). It is consistent with lapp_state_1_brings_the_aura_to_the_sample and does not add to it: that entry says which Lapp state the Aura needs, this one says which kind of path. The microscope seat's plan of mic-20261109-001 on widefield_side is a scope decision on its goal and is not evidence of this. Slot: the Lapp branch assignment for a widefield plan (microscope task 107). Delivered as item aura_is_on_the_side_coupled_widefield_path_not_the_dmd of microscope_agent/findings/microscope-scope-20261105-3-20261110.json at 67fa3ae0 (task 068); this seat read the cited lines at b5d0dc00.
+
 ## Disputed and withdrawn
 
 None.
@@ -76,4 +88,4 @@ None.
 
 ---
 
-Generated from the knowledge store at kbv-31456a00fae4. Do not edit by hand: correct the store and regenerate.
+Generated from the knowledge store at kbv-1fc8d8fe7d2a. Do not edit by hand: correct the store and regenerate.
