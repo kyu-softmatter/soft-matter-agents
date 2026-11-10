@@ -2,42 +2,13 @@
   "artifact": "screening",
   "schema_version": "0.1",
   "qid": "mic-20261109-001",
-  "goal_id": "goal-mic-20261109-001-r1",
-  "goal_revision": 1,
+  "goal_id": "goal-mic-20261109-001-r2",
+  "goal_revision": 2,
   "stage": "S3.0",
   "observable": "trapped_particle_drag_offset",
-  "kb_version": "kbv-b1253d99047e",
+  "kb_version": "kbv-31456a00fae4",
   "cap": 3,
   "candidates": [
-    {
-      "config": "confocal",
-      "optical_path": "confocal",
-      "devices": [
-        "stand_ti2e",
-        "confocal_csuw1",
-        "camera_red",
-        "camera_blue",
-        "laser_combiner"
-      ],
-      "composed_with": [
-        "trapping"
-      ],
-      "grounds": "declares 'trapped_particle_drag_offset', composed with trapping"
-    },
-    {
-      "config": "transmitted",
-      "optical_path": "transmitted",
-      "devices": [
-        "stand_ti2e",
-        "confocal_csuw1",
-        "camera_red",
-        "camera_blue"
-      ],
-      "composed_with": [
-        "trapping"
-      ],
-      "grounds": "declares 'trapped_particle_drag_offset', composed with trapping"
-    },
     {
       "config": "widefield_inline",
       "optical_path": "widefield_inline",
@@ -76,17 +47,112 @@
       "reason": "perturbation: it drives the sample and produces no observable of its own"
     }
   ],
-  "cap_unresolved": true,
+  "cap_unresolved": false,
   "cap_resolved_by": null,
   "preference_honoured": null,
   "preference_refused": [],
-  "priority_terms_not_evaluable_here": [
-    "physical_feasibility",
-    "target_accuracy",
-    "evidence_grade",
-    "cost"
+  "excluded_by_person": [
+    {
+      "config": "transmitted",
+      "by": "Widefield, as today",
+      "on": "2026-11-09",
+      "why": "The person picked 'Widefield, as today' from the options shown (a selected option, not typed words), committed verbatim at 81ab2724, docs/ideas/20261109-scope.md, I-20261109-scope-07. Today's runs used the Aura green line with the red camera. Brightfield is therefore out of scope for this goal."
+    },
+    {
+      "config": "confocal",
+      "by": "Widefield, as today",
+      "on": "2026-11-09",
+      "why": "The person picked 'Widefield, as today' from the options shown (a selected option, not typed words), committed verbatim at 81ab2724, docs/ideas/20261109-scope.md, I-20261109-scope-07. Today's runs used the Aura green line with the red camera. Confocal is therefore out of scope for this goal."
+    }
   ],
-  "fan_out": [],
+  "priority_terms_not_evaluable_here": [],
+  "fan_out": [
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_inline:a1",
+      "config": "widefield_inline",
+      "axis": "a1",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_inline:a2",
+      "config": "widefield_inline",
+      "axis": "a2",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_inline:a3",
+      "config": "widefield_inline",
+      "axis": "a3",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_inline:a4",
+      "config": "widefield_inline",
+      "axis": "a4",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_inline:a5",
+      "config": "widefield_inline",
+      "axis": "a5",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_inline:a6",
+      "config": "widefield_inline",
+      "axis": "a6",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_inline:a7",
+      "config": "widefield_inline",
+      "axis": "a7",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_side:a1",
+      "config": "widefield_side",
+      "axis": "a1",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_side:a2",
+      "config": "widefield_side",
+      "axis": "a2",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_side:a3",
+      "config": "widefield_side",
+      "axis": "a3",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_side:a4",
+      "config": "widefield_side",
+      "axis": "a4",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_side:a5",
+      "config": "widefield_side",
+      "axis": "a5",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_side:a6",
+      "config": "widefield_side",
+      "axis": "a6",
+      "kb_version": "kbv-31456a00fae4"
+    },
+    {
+      "caller_id": "mic-20261109-001:v1:widefield_side:a7",
+      "config": "widefield_side",
+      "axis": "a7",
+      "kb_version": "kbv-31456a00fae4"
+    }
+  ],
   "degraded": [],
-  "screened_against": "contracts/capabilities/microscope.json and contracts/observables.json only; no lessons (P16). The kb_version above is a pin and not an input to the screen: it was read from microscope_agent/envelope/snapshot.json, which is a committed published export this agent copied"
+  "screened_against": "contracts/capabilities/microscope.json and contracts/observables.json only; no lessons (P16). The kb_version above is a pin and not an input to the screen: it was read from microscope_agent/envelope/snapshot.json, which is a committed published export this agent copied",
+  "preference_is_not_evidence": "A declared exclusion is the person's decision about this goal and says nothing about the excluded configuration's merits: it raises and lowers no grade, supports no number, and S4 may not cite it. It is recorded under excluded_by_person and not under rejected."
 }
