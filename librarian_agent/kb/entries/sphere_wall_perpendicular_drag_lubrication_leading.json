@@ -1,0 +1,27 @@
+{
+  "entry_id": "sphere_wall_perpendicular_drag_lubrication_leading",
+  "schema_version": "0.1",
+  "kind": "dimensionless_group",
+  "claim": "As the gap d between a sphere and a flat no-slip wall goes to zero, the drag on the sphere moving perpendicular to the wall, divided by the bulk Stokes drag, goes as a/d: the force is 6 pi eta a^2 U / d, set by the fluid squeezed out of the gap.",
+  "symbol": "sphere_wall_perpendicular_drag_lubrication_leading",
+  "formula": "radius/gap",
+  "inputs": [
+    "radius",
+    "gap"
+  ],
+  "validity_conditions": "Rigid sphere, no slip on the sphere and on one infinite flat wall, Newtonian fluid at zero Reynolds number, no other particles, no other walls. Leading term only, for d much less than a. The source gives it as the out-of-phase part of an oscillating sphere's force and cites lubrication theory (Batchelor 1967); at zero frequency that is the steady drag. THE NEXT TERMS ARE A GAP: the logarithmic and constant corrections of Cox & Brenner (1967) were not found in any source read, and neither was the gap at which this leading form reaches a stated accuracy. No validity range is given because no source read states one. For a stated accuracy at any gap, use sphere_wall_perpendicular_drag_pade. Variables: radius = a; gap = d.",
+  "source": "literature:src_zhang_2023_unsteady_drag_sphere_near_wall",
+  "subject": [
+    {
+      "kind": "observable",
+      "id": "tracer_diffusivity"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "preprint",
+  "source_ref": "src_zhang_2023_unsteady_drag_sphere_near_wall",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}

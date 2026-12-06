@@ -1,0 +1,31 @@
+{
+  "entry_id": "sphere_wall_parallel_drag_near_contact",
+  "schema_version": "0.1",
+  "kind": "dimensionless_group",
+  "claim": "Close to contact, the drag on a non-rotating sphere translating parallel to one flat no-slip wall, divided by the bulk Stokes drag, grows logarithmically with the gap d: F/(6 pi eta a U) = -((8/15) ln(d/a) - 0.95429), that is (8/15) ln(a/d) + 0.95429.",
+  "symbol": "sphere_wall_parallel_drag_near_contact",
+  "formula": "-((8/15)*log(gap/radius) - 0.95429)",
+  "inputs": [
+    "radius",
+    "gap"
+  ],
+  "validity_conditions": "Rigid sphere, no slip on the sphere and on one infinite flat wall, Newtonian fluid at zero Reynolds number, no other particles, no other walls. Small d/a, from asymptotic matching (O'Neill & Stewartson 1967; Goldman, Cox & Brenner 1967), with the constant as the source gives it; the source points to Chaoui & Feuillebois (2003) for a high-precision expansion. None of the originals was read. THE SPHERE IS HELD FROM ROTATING. A torque-free sphere, which is what a free or optically trapped bead usually is, rotates as it slides and its near-contact constant differs; that case was not found in any source read and is a gap. The source writes the force as 6 pi eta a u ((8/15) log(d/a) - 0.95429), negative because it opposes the motion; the formula below is minus that, the drag factor. The gap at which this takes over from the far-field series (sphere_wall_parallel_mobility_faxen_series) is not given by any source read, so no validity range is set. Variables: radius = a; gap = d.",
+  "source": "literature:src_bertin_2022_soft_lubrication_sphere",
+  "subject": [
+    {
+      "kind": "observable",
+      "id": "tracer_diffusivity"
+    },
+    {
+      "kind": "observable",
+      "id": "trapped_particle_drag_offset"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "preprint",
+  "source_ref": "src_bertin_2022_soft_lubrication_sphere",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}

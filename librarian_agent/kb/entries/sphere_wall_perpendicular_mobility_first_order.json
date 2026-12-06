@@ -1,0 +1,27 @@
+{
+  "entry_id": "sphere_wall_perpendicular_mobility_first_order",
+  "schema_version": "0.1",
+  "kind": "dimensionless_group",
+  "claim": "To first order in a/h, the translational mobility of a sphere moving perpendicular to one flat no-slip wall, divided by its bulk value, is 1 - (9/8)(a/h), twice the first-order parallel correction.",
+  "symbol": "sphere_wall_perpendicular_mobility_first_order",
+  "formula": "1 - (9/8)*(radius/centre_height)",
+  "inputs": [
+    "radius",
+    "centre_height"
+  ],
+  "validity_conditions": "Rigid sphere, no slip on the sphere and on one infinite flat wall, Newtonian fluid at zero Reynolds number, no other particles, no other walls. NO ACCURACY IS STATED for this truncation in the source, and none is inferred here. It is a far-field form only. For any height use the exact series (sphere_wall_perpendicular_drag_brenner_series) or its closed form (sphere_wall_perpendicular_drag_pade). Higher far-field terms were not found in any source read, and are a gap. Variables: radius = a; centre_height = h.",
+  "source": "literature:src_pesce_2020_optical_tweezers_review",
+  "subject": [
+    {
+      "kind": "observable",
+      "id": "tracer_diffusivity"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "peer_reviewed",
+  "source_ref": "src_pesce_2020_optical_tweezers_review",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}

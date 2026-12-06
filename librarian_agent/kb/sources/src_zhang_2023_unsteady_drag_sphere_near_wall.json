@@ -1,0 +1,14 @@
+{
+  "source_id": "src_zhang_2023_unsteady_drag_sphere_near_wall",
+  "kind": "preprint",
+  "identifier": "Z. Zhang, V. Bertin, M. H. Essink, H. Zhang, N. Fares, Z. Shen, T. Bickel, T. Salez, A. Maali, \"Unsteady drag force on an immersed sphere oscillating near a wall\", arXiv:2307.05991 (version of 12 July 2023, typeset in the Journal of Fluid Mechanics style). Values entered come from Eqs. (3.9) and (3.14) and the text around them (pages 7-8).",
+  "accessed": "2026-11-11",
+  "delivered_by": "fetched by this seat from arxiv.org/pdf/2307.05991; page 8 rendered as an image and read, because text extraction lost the signs and brackets of Eq. (3.14).",
+  "url": "https://arxiv.org/abs/2307.05991",
+  "publication_status": "PREPRINT AS READ. The arXiv record carries no journal reference; a journal version, if any, was not read. Graded as what was read.",
+  "grade_rule": "E3, grade_tag preprint. Eq. (3.14) is the authors' statement of Brenner's 1961 steady solution (H. Brenner, Chem. Eng. Sci. 16, 242-251, 1961), which they use as the zero-frequency model problem; Brenner's paper itself was not read here. Eq. (3.9) is the authors' lubrication limit, citing Batchelor (1967).",
+  "license_note": "arXiv preprint. Formulas and conditions only; no text reproduced.",
+  "method_as_stated": "Eq. (3.14): force on a sphere of radius R moving normally to a rigid no-slip plane with velocity i*omega*A e_z, normalised by 6 i pi eta R omega A, as a bipolar-coordinate series with cosh(alpha) = 1 + D/R, D the sphere-wall distance (the gap between surface and wall). Eq. (3.9): the out-of-phase force in the small-distance limit, -6 i pi eta R^2 A omega / D, from the confined region between sphere and wall. The paper's subject is the unsteady (finite Womersley number) problem; only the steady parts are entered here.",
+  "transcription_check": "This seat summed Eq. (3.14) numerically (terms to convergence) on 2026-11-11 and compared it with the Pade form of src_millan_2023_confined_brownian_simulations: largest relative difference 0.70 per cent at D/R about 0.058, over D/R from 1e-3 to 1e2; the series tends to R/D at small D (1002.35 at D/R = 0.001) and to 1 at large D. A check that the formula was transcribed with the right signs, not a claim of the source, and not entered as one.",
+  "not_entered": "The unsteady results (Basset, added mass, Fouxon-Leshansky far field), the experiments, and the far-field steady correction, which the paper refers to Lorentz (1907) and Happel & Brenner without writing out its coefficients."
+}

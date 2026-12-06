@@ -1,0 +1,21 @@
+{
+  "entry_id": "wall_drag_versus_height_measured_with_optical_tweezers",
+  "schema_version": "0.1",
+  "kind": "claim",
+  "claim": "Schaffer, Norrelykke and Howard (2007) measured the drag coefficient of an optically trapped microsphere against its height above a plane surface, using height-resolved power-spectrum calibration, and compared it with exact and closed-form solutions of the Navier-Stokes equations.",
+  "validity_conditions": "An experiment with optical tweezers, the closest published analogue to this bench's drag-versus-height run, read from its abstract only. The drag values, the heights, the bead and the agreement with each solution are not in the abstract, so no number is entered and none may be quoted from this entry. Reading the full text is what would turn this into a benchmark with numbers.",
+  "source": "literature:src_schaffer_2007_drag_near_surface_tweezers",
+  "subject": [
+    {
+      "kind": "observable",
+      "id": "trapped_particle_drag_offset"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "peer_reviewed",
+  "source_ref": "src_schaffer_2007_drag_near_surface_tweezers",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}

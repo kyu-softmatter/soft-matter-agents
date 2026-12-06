@@ -1,0 +1,14 @@
+{
+  "source_id": "src_pesce_2020_optical_tweezers_review",
+  "kind": "peer_reviewed",
+  "identifier": "G. Pesce, P. H. Jones, O. M. Marago, G. Volpe, \"Optical tweezers: theory and practice\", Eur. Phys. J. Plus 135, 949 (2020). DOI 10.1140/epjp/s13360-020-00843-5. Review. Values entered come from section 3.2, Eq. (47) and the two sentences after it (page 18).",
+  "accessed": "2026-11-11",
+  "delivered_by": "fetched by this seat as the publisher's open-access PDF (d-nb.info/1225162866/34, 38 pages, header 'Eur. Phys. J. Plus (2020) 135:949'); text extracted and read on the page.",
+  "doi": "10.1140/epjp/s13360-020-00843-5",
+  "url": "https://doi.org/10.1140/epjp/s13360-020-00843-5",
+  "publication_status": "PEER REVIEWED, CHECKED ON THE FILE: received 1 July 2020, accepted 6 October 2020, (c) The Author(s) 2020, open access.",
+  "grade_rule": "E3, grade_tag peer_reviewed. A review: for the parallel series it cites Faxen, Ann. Phys. 373, 89-119 (1922), and Happel & Brenner (1983) for the derivation. Neither original was read here, so the entries rest on this review's statement of them, not on Faxen's paper.",
+  "license_note": "Open access under the authors' copyright. Formulas, conditions and the stated accuracy only; no text reproduced.",
+  "method_as_stated": "Theory summary inside a review of optical tweezers: D_par(h)/D(inf) as a series in a/h, h the distance from the particle centre to the flat wall, to fifth order with O((a/h)^6) left out; the first-order truncation 'good to within 1% for h > 3a'; the perpendicular diffusivity 'approximated as well to first order' as 1 - 9/8 a/h, with no accuracy stated.",
+  "not_entered": "No range of validity is stated for the full fifth-order series, and none for the perpendicular first-order form; those are gaps, not entries. The review's explanation of the 1% statement ('there is no second-order term') is not entered as a claim."
+}

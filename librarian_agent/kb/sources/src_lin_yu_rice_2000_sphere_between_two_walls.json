@@ -1,0 +1,14 @@
+{
+  "source_id": "src_lin_yu_rice_2000_sphere_between_two_walls",
+  "kind": "peer_reviewed",
+  "identifier": "B. Lin, J. Yu, S. A. Rice, \"Direct measurements of constrained Brownian motion of an isolated sphere between two walls\", Phys. Rev. E 62, 3909 (2000). DOI 10.1103/PhysRevE.62.3909.",
+  "accessed": "2026-11-11",
+  "delivered_by": "ABSTRACT ONLY, read on the APS abstract page by this seat. The full text was not read (subscription).",
+  "doi": "10.1103/PhysRevE.62.3909",
+  "url": "https://doi.org/10.1103/PhysRevE.62.3909",
+  "publication_status": "PEER REVIEWED (Phys. Rev. E, published 1 September 2000).",
+  "grade_rule": "E3, grade_tag peer_reviewed, for what the abstract states and nothing else.",
+  "license_note": "Abstract paraphrased; no text reproduced.",
+  "method_as_stated": "Video microscopy with optical tweezers; one uncharged PMMA sphere in a density-matched fluid between two parallel flat walls, which removes sedimentation and electrostatic particle-wall forces; hindered diffusion measured against distance from the walls and compared with approximate wall-drag theories.",
+  "not_entered": "Sphere size, wall spacing, the measured diffusivities and the size of any deviation: not in the abstract."
+}

@@ -1,0 +1,27 @@
+{
+  "entry_id": "sphere_wall_translation_torque_near_contact",
+  "schema_version": "0.1",
+  "kind": "dimensionless_group",
+  "claim": "A non-rotating sphere translating parallel to one flat no-slip wall at small gap d also feels a torque about its centre, T/(8 pi eta U a^2) = -(1/10) ln(d/a) - 0.19296, which is what turns a free sphere sliding near a wall into a rolling one.",
+  "symbol": "sphere_wall_translation_torque_near_contact",
+  "formula": "-(1/10)*log(gap/radius) - 0.19296",
+  "inputs": [
+    "radius",
+    "gap"
+  ],
+  "validity_conditions": "Rigid sphere, no slip on the sphere and on one infinite flat wall, Newtonian fluid at zero Reynolds number, no other particles, no other walls. Small d/a; asymptotic matching as cited by the source (O'Neill & Stewartson 1967; Chaoui & Feuillebois 2003), not read here. This is translation-rotation coupling at contact, NOT a rotational mobility: no source read this session gives the wall correction to a sphere's rotational drag or rotational diffusivity, near contact or far away, and that is a gap. The sign is the source's. Variables: radius = a; gap = d.",
+  "source": "literature:src_bertin_2022_soft_lubrication_sphere",
+  "subject": [
+    {
+      "kind": "quantity",
+      "id": "rotational_diffusivity"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "preprint",
+  "source_ref": "src_bertin_2022_soft_lubrication_sphere",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}

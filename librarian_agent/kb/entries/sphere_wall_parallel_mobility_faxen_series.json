@@ -1,0 +1,31 @@
+{
+  "entry_id": "sphere_wall_parallel_mobility_faxen_series",
+  "schema_version": "0.1",
+  "kind": "dimensionless_group",
+  "claim": "The translational mobility of a sphere moving parallel to one flat no-slip wall, divided by its bulk value, is Faxen's series in a/h to fifth order: 1 - (9/16)(a/h) + (1/8)(a/h)^3 - (45/256)(a/h)^4 - (1/16)(a/h)^5, with h the distance from the sphere's centre to the wall. The same ratio is D_par/D_bulk and the inverse of the parallel drag ratio.",
+  "symbol": "sphere_wall_parallel_mobility_faxen_series",
+  "formula": "1 - (9/16)*(radius/centre_height) + (1/8)*(radius/centre_height)**3 - (45/256)*(radius/centre_height)**4 - (1/16)*(radius/centre_height)**5",
+  "inputs": [
+    "radius",
+    "centre_height"
+  ],
+  "validity_conditions": "Rigid sphere, no slip on the sphere and on one infinite flat wall, Newtonian fluid at zero Reynolds number, no other particles, no other walls. The source writes it for the diffusivity, D_par(h)/D(inf), with O((a/h)^6) left out. WHERE IT HOLDS IS NOT STATED for the full series, and that is a gap, not an omission: the review gives an accuracy only for the first-order truncation (sphere_wall_parallel_mobility_first_order, within 1% for h > 3a). It is a far-field series and is not a near-contact result: close to contact the parallel drag diverges logarithmically (sphere_wall_parallel_drag_near_contact), which a polynomial in a/h cannot do. Where it hands over to the near-contact form is not given by any source read for this entry. ATTRIBUTION: the review cites Faxen, Ann. Phys. 373, 89-119 (1922); src_millan_2023_confined_brownian_simulations writes the same polynomial and cites it to Brenner (1961). Neither original was read. Variables: radius = a, the sphere radius; centre_height = h, centre to wall, so h > a. No validity range is given on purpose: no source read states one.",
+  "source": "literature:src_pesce_2020_optical_tweezers_review",
+  "subject": [
+    {
+      "kind": "observable",
+      "id": "tracer_diffusivity"
+    },
+    {
+      "kind": "observable",
+      "id": "trapped_particle_drag_offset"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "peer_reviewed",
+  "source_ref": "src_pesce_2020_optical_tweezers_review",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}

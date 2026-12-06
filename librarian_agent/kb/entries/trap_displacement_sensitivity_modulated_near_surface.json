@@ -1,0 +1,25 @@
+{
+  "entry_id": "trap_displacement_sensitivity_modulated_near_surface",
+  "schema_version": "0.1",
+  "kind": "claim",
+  "claim": "Near a surface, the displacement sensitivity of an optical trap's position detection is modulated by a standing light wave between the trapped microsphere and the surface (Schaffer, Norrelykke and Howard 2007), so a calibration made far from the surface does not carry over to a height near it.",
+  "validity_conditions": "Optical tweezers with back-scattered or transmitted light detection near a reflecting surface, read from the abstract only; the period and depth of the modulation are not in the abstract and not entered. Why it matters here: a drag read from a calibrated displacement near the wall inherits this modulation unless the calibration is repeated at each height, as that paper does.",
+  "source": "literature:src_schaffer_2007_drag_near_surface_tweezers",
+  "subject": [
+    {
+      "kind": "observable",
+      "id": "trapped_position_distribution"
+    },
+    {
+      "kind": "observable",
+      "id": "trapped_particle_drag_offset"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "peer_reviewed",
+  "source_ref": "src_schaffer_2007_drag_near_surface_tweezers",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}

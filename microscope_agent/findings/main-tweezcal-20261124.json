@@ -1,0 +1,51 @@
+{
+  "artifact": "findings",
+  "schema_version": "0.1",
+  "seat": "main-tweezcal",
+  "on": "2026-11-24",
+  "delivered_to": "librarian_agent",
+  "items": [
+    {
+      "id": "tweez300_100x_beam_position_check_kinetix_blue_20261124",
+      "fact": "With the 100x oil objective and the active Tweez300 default calibration (Description '100x', created 2026-11-17 10:32:38, scale 15.452 px/um), a held 5 um bead followed 3 um trap steps by 46.9/47.0 px (x/y) on the blue Kinetix, 46.4 px expected; error 0.04 um. Two repeats (new bead) gave 46.6/46.1 and 46.8/46.5 px. Measured scale 0.0638-0.0651 um/px; trap (0,0) within 0.5 um of the frame centre; +x -> +column, +y -> +row in the raw frame.",
+      "kind": "measured_value",
+      "how": "connect\\beam_walk.py walk --span 3, frames from live_beads /raw.npy, laser level 0.1, strength 0.8; Kyu Hwan watched and confirmed.",
+      "source": {"type": "run", "path": "D:\\automeasure\\runs\\beam_walk_20261124_103510", "also": ["runs\\beam_walk_20261124_104400", "runs\\beam_walk_20261124_104635"]},
+      "for_store": true
+    },
+    {
+      "id": "red_kinetix_registration_100x_20261124",
+      "fact": "Red Kinetix registration to the trap at 100x: trap (0,0) at red pixel (1193.7, 1200.2); M = [[15.52, -0.075], [0.008, -15.88]] px/um, i.e. 0.0644 um/px in x, 0.0630 in y; +y um -> -row. Made with ex 488 / em 520 beads, Aura CYAN 2 %, 50 ms, through the 561 splitter's tail.",
+      "kind": "measured_value",
+      "how": "connect\\register_red.py --span 3 --line CYAN --percent 2 --exposure 50 with a held bead.",
+      "source": {"type": "file", "path": "D:\\automeasure\\connect\\logs\\cam_registration.json", "when": "20261124_103608"},
+      "for_store": true,
+      "note": "Replaces the 2026-11-11 registration (1217, 1180), 0.0646 um/px."
+    },
+    {
+      "id": "tweez300_focus_not_persistent_across_starts",
+      "fact": "The Tweez300 Laser Beam Control Focus value does not persist across GUI restarts: set to 0.47 on 2026-11-17, it read 0.51 after the 2026-11-24 start.",
+      "kind": "observation",
+      "how": "connect\\laser_focus.py read after the Tweez300 start.",
+      "source": {"type": "session", "path": "D:\\automeasure\\reviews\\2026-11-24\\sessions.md"},
+      "for_store": true
+    },
+    {
+      "id": "fluorescent_5um_bead_brightness_vs_exposure_100x",
+      "fact": "A held 5 um ex 488 / em ~520 bead at 100x under Aura CYAN 0.5 % on the blue Kinetix (16-bit): peak 11690 / 6049 / 2532 / 1345 counts at 10 / 5 / 2 / 1 ms, background 106; (peak - bg) per ms linear within +-4 %, no saturation, no bleaching during the run.",
+      "kind": "measured_value",
+      "how": "connect\\exposure_check.py, 3 frames per exposure, order 10 -> 1 ms.",
+      "source": {"type": "run", "path": "D:\\automeasure\\runs\\exposure_check_20261124_104809"},
+      "for_store": true
+    },
+    {
+      "id": "laser_limits_cap_0p1",
+      "fact": "The bench laser_limits.json max_level is 0.1; a set to 0.15 was refused on 2026-11-24.",
+      "kind": "observation",
+      "how": "tweez_control laser set 0.15 refused by the limits check.",
+      "source": {"type": "session", "path": "D:\\automeasure\\reviews\\2026-11-24\\sessions.md"},
+      "for_store": false,
+      "note": "The person's limits file; it can change, so it is not a store fact."
+    }
+  ]
+}

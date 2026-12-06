@@ -1,0 +1,98 @@
+{
+  "artifact": "findings",
+  "schema_version": "0.1",
+  "seat": "log-dnaconf",
+  "on": "2026-11-16",
+  "delivered_to": "librarian_agent",
+  "items": [
+    {
+      "id": "dnaconf_hdrss17_table1_lambda_eta",
+      "fact": "For 1c* lambda-DNA (44 ug/mL) in a viscous sucrose solvent with solvent viscosity 55 mPa s, Hsiao et al. report a longest relaxation time lambda = 5.5 s and zero-shear viscosity 0.12 Pa s, so eta0/eta_s is about 2.2.",
+      "kind": "document_fact",
+      "how": "read from Table I of Hsiao, Dinic, Ren, Sharma and Schroeder, Phys. Fluids 29, 121603 (2017) by the main session; the ratio 2.2 is computed from the table (0.12 / 0.055). The log session did not open the paper itself.",
+      "source": {
+        "type": "document",
+        "path": "Phys. Fluids 29, 121603 (2017), Table I; paper supplied by the person, no local copy hashed. Cited in dnaconf/NEXT_EXPERIMENT.md section 1"
+      },
+      "for_store": true,
+      "note": "Reported by main, not re-read here. Solvent 55 mPa s is about 18 times the 2026-10-15 sucrose (3.01 mPa s), where lambda is expected near 0.3 s."
+    },
+    {
+      "id": "dnaconf_sucrose_recipe_20261015",
+      "fact": "The 2026-10-15 lambda-DNA recordings used sucrose at 30 percent w/w at about 22 C, giving a solvent viscosity of 3.01 mPa s (lit estimate 3.006 cP for 30 percent w/w, 22.0 C).",
+      "kind": "person_statement",
+      "how": "stated by the person in the main session on 2026-11-16 after the earlier reading 'probably close to 30 percent'; the viscosity is lit-dnaconf's estimate from published sucrose tables, method in dnaconf/theory.md section 6b.",
+      "source": {
+        "type": "person",
+        "recorded_at": "dnaconf/LESSONS.md entry 'Sucrose recipe unknown' and memory dnaconf-bench-facts (2026-11-16), not committed"
+      },
+      "for_store": true,
+      "note": "The viscosity value is an estimate (table interpolation by lit), not a measurement."
+    },
+    {
+      "id": "dnaconf_dna_prep_heated_65c",
+      "fact": "The lambda-DNA of the 2026-10-15 recordings was heated to 65 C and snap-cooled before use, so concatemers are unlikely.",
+      "kind": "person_statement",
+      "how": "stated by the person in the main session on 2026-11-16; exp's Rg2 tail shows no dimer signature, which agrees but does not prove it.",
+      "source": {
+        "type": "person",
+        "recorded_at": "dnaconf/LESSONS.md entry 'DNA preparation not asked up front' and memory dnaconf-bench-facts (2026-11-16), not committed"
+      },
+      "for_store": true
+    },
+    {
+      "id": "dnaconf_pixel_tag_is_imaging_mode",
+      "fact": "In the 2026-10-15 dual-camera TIFFs a pixel-size tag of 0.0433 um/px means widefield with a 1.5x magnifier and 0.065 um/px means confocal at 100x only; nothing else in the file names says which mode a movie used.",
+      "kind": "person_statement",
+      "how": "stated by the person in the main session on 2026-11-16, answering the pixel-size question; five files carry 0.0433, two (moving_10umps005, moving_5umps004) carry 0.065, and the protocol value 0.0646 applies to confocal.",
+      "source": {
+        "type": "person",
+        "recorded_at": "dnaconf/LESSONS.md entry 'Pixel size unknown' and memory pixel-tag-imaging-mode (2026-11-16), not committed"
+      },
+      "for_store": true,
+      "note": "A rule for reading these files. The image check (sectioning, illumination shape) was not run by the log session."
+    },
+    {
+      "id": "dnaconf_lost_recording_parameters",
+      "fact": "The trap power of moving_5umps003 and the YOYO-1 dye:bp ratio of the 2026-10-15 recordings cannot be recovered; the person does not remember them.",
+      "kind": "unmeasured",
+      "how": "asked of the person through the main session on 2026-11-16; nothing in the TIFF tags or folder records them.",
+      "source": {
+        "type": "person",
+        "recorded_at": "dnaconf/LESSONS.md entry 'Recording parameters not written down at acquisition' (2026-11-16), not committed"
+      },
+      "for_store": true,
+      "note": "Consequence: that file is excluded from the drag rows; lambda is bracketed by dye ratios 1:4 and 1:8 (about 15 percent)."
+    },
+    {
+      "id": "dnaconf_confocal_rg0_2d",
+      "fact": "Confocal 2D, PSF-subtracted image radius of gyration of labeled lambda-DNA at rest is 0.496 +- 0.010 um (311 molecules; R_yy0 0.336 +- 0.006 um) in the rest-before annulus at r/a 20 to 40, the reference every ratio in exp_summary.json uses. Over the whole rest far field at r/a > 20 it is 0.487 +- 0.002 um (5630 molecules), where R_yy runs 3.5 to 7 percent larger at the field edge.",
+      "kind": "observable_value",
+      "how": "exp round 2.1 and cmp's README final record; per exp-dnaconf (2026-11-16) both numbers are correct and differ only in the molecule set. The annulus value is the one matching the file and is used for ratios.",
+      "source": {
+        "type": "run_event",
+        "run_id": "dnaconf-20261015-analysis",
+        "event_index": 0,
+        "path": "dnaconf/out/exp_summary.json",
+        "sha256": "f5cb873d710df7e76f7344d9f9621499e85890bd91f6360b9cb347e9a2ba3b5a"
+      },
+      "for_store": false,
+      "note": "Main's list gave 0.487 +- 0.002 (whole far field); both are filed with their definitions. Literature through the confocal section: 0.47 +- 0.05 um (estimated, clipping factor 0.79 by Monte Carlo, lit_clip_mc.py). run_id and event_index are placeholders for an offline analysis: there is no run log. Reported by exp and cmp, the hash is of exp_summary.json as it stands."
+    },
+    {
+      "id": "dnaconf_eta_ratio_1c_star_measured",
+      "fact": "Two bead-based probes in the 2026-10-15 1c* lambda-DNA sucrose solution give an effective viscosity ratio eta_eff/eta_s of 2.7 +- 0.3 (tracer coil diffusion) and 1.4 to 2.2 (bead drag, depending on a Jeffreys or Newtonian reading), against the literature range 1.6 to 2.9.",
+      "kind": "observable_value",
+      "how": "cmp's README final record and ROUNDS rounds 4d and 7; the bead number depends on the unknown trap power only through moving_5umps003, which is excluded.",
+      "source": {
+        "type": "run_event",
+        "run_id": "dnaconf-20261015-analysis",
+        "event_index": 1,
+        "path": "dnaconf/out/compare_visc.json",
+        "sha256": "87045d3ce7b4227ab2454e79a84fa4fb5ccf2a0758924e35fcb889c139a6af11"
+      },
+      "for_store": false,
+      "note": "Main wrote 2.2 to 2.7 for the two probes; the README gives 1.4 to 2.2 for the bead probe, with 2.2 +- 0.7 in NEXT_EXPERIMENT.md. The range depends on the rheology reading, so no single figure is claimed. The hash is of compare_visc.json as it stands; its numbers were not re-derived by the log session. run_id and event_index are placeholders."
+    }
+  ]
+}

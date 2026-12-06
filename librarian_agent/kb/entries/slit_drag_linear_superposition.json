@@ -1,0 +1,32 @@
+{
+  "entry_id": "slit_drag_linear_superposition",
+  "schema_version": "0.1",
+  "kind": "dimensionless_group",
+  "claim": "Between two parallel no-slip walls, a common approximation adds the two single-wall drag corrections: the drag ratio at height z is lambda_1(H + z) + lambda_1(H - z) - 1, where lambda_1(u) is the one-wall drag ratio at surface-to-wall distance u, the walls sit at surface distances H + z and H - z, and the bulk value 1 is subtracted once so it is not counted twice.",
+  "symbol": "slit_drag_linear_superposition",
+  "formula": "drag_ratio_one_wall(half_gap_parameter + height_from_midplane) + drag_ratio_one_wall(half_gap_parameter - height_from_midplane) - 1",
+  "inputs": [
+    "drag_ratio_one_wall",
+    "half_gap_parameter",
+    "height_from_midplane"
+  ],
+  "validity_conditions": "Same physics as each single-wall form it combines, per direction (parallel or perpendicular). The source writes it for effective viscosities, eta_i(z) ~ eta_i^(1)(H+z) + eta_i^(1)(H-z) - eta_0, with 2H_p = 2H + 2a the wall spacing, 'assuming a linear superposition', and cites Faucheux & Libchaber (1994) and Feitosa & Mesquita (1991). It adds DRAGS, not mobilities. NO ERROR BOUND IS STATED, and when superposition fails is not stated in any source read: one tracking experiment found quantitative agreement and also inferred that leaving out the coupled reflections between the walls underestimates the drag (slit_superposition_agreed_with_tracked_sphere). How large that underestimate is, and at which spacings, is a gap. Variables: drag_ratio_one_wall = lambda_1; half_gap_parameter = H; height_from_midplane = z.",
+  "source": "literature:src_millan_2023_confined_brownian_simulations",
+  "subject": [
+    {
+      "kind": "observable",
+      "id": "tracer_diffusivity"
+    },
+    {
+      "kind": "observable",
+      "id": "trapped_particle_drag_offset"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "preprint",
+  "source_ref": "src_millan_2023_confined_brownian_simulations",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}

@@ -1,0 +1,14 @@
+{
+  "source_id": "src_schaffer_2007_drag_near_surface_tweezers",
+  "kind": "peer_reviewed",
+  "identifier": "E. Schaffer, S. F. Norrelykke, J. Howard, \"Surface forces and drag coefficients of microspheres near a plane surface measured with optical tweezers\", Langmuir 23, 3654-3665 (2007). DOI 10.1021/la0622368.",
+  "accessed": "2026-11-11",
+  "delivered_by": "ABSTRACT ONLY, read from the Europe PMC record by this seat; the ACS page refused the fetch (HTTP 403) and the full text was not read.",
+  "doi": "10.1021/la0622368",
+  "url": "https://doi.org/10.1021/la0622368",
+  "publication_status": "PEER REVIEWED (Langmuir 23(7), 2007).",
+  "grade_rule": "E3, grade_tag peer_reviewed, for what the abstract states and nothing else.",
+  "license_note": "Abstract paraphrased; no text reproduced.",
+  "method_as_stated": "A stable optical tweezers set-up and the power-spectrum calibration of Tolic-Norrelykke et al. (Rev. Sci. Instrum. 77, 103101, 2006), applied as a function of height above the surface; drag coefficient measured against height and compared with exact and closed-form solutions of the Navier-Stokes equations; surface force gradients measured in several salts and blocking layers.",
+  "not_entered": "The measured drag values, the heights, the bead, which exact and closed-form solutions, and how well each agreed: not in the abstract. This is the benchmark most like this bench's experiment, and its numbers are the main gap this ingest leaves."
+}

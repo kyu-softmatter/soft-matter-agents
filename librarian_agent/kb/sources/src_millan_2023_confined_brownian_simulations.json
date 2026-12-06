@@ -1,0 +1,14 @@
+{
+  "source_id": "src_millan_2023_confined_brownian_simulations",
+  "kind": "preprint",
+  "identifier": "E. Millan, M. Lavaud, Y. Amarouchene, T. Salez, \"Numerical simulations of confined Brownian-yet-non-Gaussian motion\", arXiv:2210.15942v2 (10 March 2023). Values entered come from Eqs. (3)-(6) and the sentences around them (pages 2-3).",
+  "accessed": "2026-11-11",
+  "delivered_by": "fetched by this seat from arxiv.org/pdf/2210.15942v2; text extracted and read. A summarising tool first reported the Pade error as '11%'; the extracted text reads 'less than 1% error'. The text was used, not the summary.",
+  "url": "https://arxiv.org/abs/2210.15942",
+  "publication_status": "PREPRINT AS READ. A version appears in Eur. Phys. J. E (doi 10.1140/epje/s10189-023-00281-y) per the search listing; that version was not opened (the publisher site redirected to a login), so it is graded as the preprint.",
+  "grade_rule": "E3, grade_tag preprint. Eq. (5) is the authors' statement of the Pade approximation of M. A. Bevan and D. C. Prieve, J. Chem. Phys. 113, 1228-1236 (2000), 'of the complete formula' of Brenner (1961) and Faxen (1923); Bevan & Prieve was not read here (paywalled), so the 'less than 1%' is this preprint's claim. Eq. (3) is the two-wall superposition, cited to Faucheux & Libchaber (1994) and Feitosa & Mesquita (1991).",
+  "license_note": "arXiv preprint. Formulas, conditions and the stated error only; no text reproduced.",
+  "method_as_stated": "Local effective viscosities eta_i, with gamma_i = 6 pi a eta_i and D_i = k_B T / gamma_i. One wall, no slip: Eq. (4) parallel, eta_x = eta_0 / (1 - 9/16 xi + 1/8 xi^3 - 45/256 xi^4 - 1/16 xi^5), xi = a/(u+a), u the distance from the wall to the sphere surface; Eq. (5) perpendicular Pade form. Two walls: Eq. (3), eta_i(z) ~ eta_i^(1)(H+z) + eta_i^(1)(H-z) - eta_0, 'assuming a linear superposition of the contributions of each wall'.",
+  "attribution_note": "The preprint cites its Eq. (4) to Brenner (1961) alone; the review src_pesce_2020_optical_tweezers_review cites the same series to Faxen (1922). The FORM agrees between the two (D_par/D_0 = the fifth-order polynomial); only the attribution differs, and the parallel entry is sourced to the review. Recorded so the next reader does not treat the attribution here as settled.",
+  "not_entered": "Eq. (4) is not entered from here, because src_pesce_2020_optical_tweezers_review states the same series as a peer-reviewed source. The logarithmic near-wall correction the authors say they omit (their ref. 71, Goldman, Cox & Brenner 1967 II) is not given in the paper. No error bound is stated for the superposition, Eq. (3)."
+}

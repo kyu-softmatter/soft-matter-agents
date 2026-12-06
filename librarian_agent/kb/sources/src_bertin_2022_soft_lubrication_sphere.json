@@ -1,0 +1,14 @@
+{
+  "source_id": "src_bertin_2022_soft_lubrication_sphere",
+  "kind": "preprint",
+  "identifier": "V. Bertin, Y. Amarouchene, E. Raphael, T. Salez, \"Soft-lubrication interactions between a rigid sphere and an elastic wall\", arXiv:2104.00900 (version of 21 June 2021); journal reference J. Fluid Mech. 933, A23 (2022), doi 10.1017/jfm.2021.1063. Values entered come from the zeroth-order (rigid-wall) expressions in the text after Fig. 4 (page 7).",
+  "accessed": "2026-11-11",
+  "delivered_by": "fetched by this seat from arxiv.org/pdf/2104.00900; page 7 rendered as an image and read, because text extraction dropped the minus signs.",
+  "doi": "10.1017/jfm.2021.1063",
+  "url": "https://arxiv.org/abs/2104.00900",
+  "publication_status": "PEER-REVIEWED PAPER, READ AS ITS ARXIV VERSION. arXiv carries the journal reference J. Fluid Mech. 933 (2022) A23; the journal text was not read, so the grade tag is preprint.",
+  "grade_rule": "E3, grade_tag preprint. The rigid-wall near-contact forms are the authors' statement of asymptotic matching results, cited to O'Neill & Stewartson, J. Fluid Mech. 27, 705 (1967) and Goldman, Cox & Brenner, Chem. Eng. Sci. 22, 653 (1967), with a high-precision expansion in Chaoui & Feuillebois, Q. J. Mech. Appl. Math. 56, 381 (2003); the exact bispherical series is O'Neill, Mathematika 11, 67 (1964). None of those was read here.",
+  "license_note": "arXiv preprint. Formulas and conditions only; no text reproduced.",
+  "method_as_stated": "A sphere of radius a translating parallel to a rigid plane wall at velocity u without rotating, at small fluid-gap d/a: F_x,0 ~ 6 pi eta a u ((8/15) log(d/a) - 0.95429); torque about the centre T_y,0 ~ 8 pi eta u a^2 (-(1/10) log(d/a) - 0.19296). The lubrication model of the paper cannot compute these (the integral diverges); they are quoted from asymptotic matching.",
+  "not_entered": "Everything about the elastic wall (the paper's subject). The gap below which these leading forms hold to a stated accuracy is not given. The constant 0.95429 is the paper's; the older Goldman-Cox-Brenner constant is not given here and is not entered."
+}

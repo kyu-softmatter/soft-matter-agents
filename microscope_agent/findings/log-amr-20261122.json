@@ -1,0 +1,54 @@
+{
+  "artifact": "findings",
+  "schema_version": "0.1",
+  "seat": "log-amr",
+  "on": "2026-11-22",
+  "delivered_to": "librarian_agent",
+  "items": [
+    {
+      "id": "water_viscosity_kestin_1978_20_to_26c",
+      "fact": "Dynamic viscosity of liquid water at 0.1 MPa from Kestin, Sokolowski and Wakeham, J. Phys. Chem. Ref. Data 7, 941 (1978), eq. 15: 20 C 1.0020, 21 C 0.9779, 22 C 0.9547, 23 C 0.9324, 24 C 0.9109, 25 C 0.8902, 26 C 0.8703 mPa s; d ln eta / dT = -2.4 % per K at 22 C. Density 998.2 kg/m3 at 20 C.",
+      "kind": "literature_value",
+      "how": "lit-amr evaluated eq. 15 with the walldrag code (walldrag.theory.eta_water); the equation reproduces the paper's Table 3 at 15, 20, 25 and 30 C according to lit-amr. The intermediate temperatures are computed from the equation, not read from a table. The paper itself was not re-read by log-amr.",
+      "source": {"type": "literature", "path": "Kestin, Sokolowski, Wakeham, J. Phys. Chem. Ref. Data 7, 941 (1978), eq. 15 and Table 3; summarised in D:\\automeasure\\amr\\theory.md section 5", "sha256": "0890acb5b016d1e7226fa4e689cf32f058e686e6a7037570143c8ca279325848"},
+      "for_store": true,
+      "note": "The sha256 is of theory.md (lit-amr's note), not of the paper. IAPWS R12-08 values 1.0016 mPa s at 20 C and 0.8900 at 25 C are quoted from memory by lit-amr (the IAPWS PDFs in walldrag/_pdf/iapws are damaged), so they are not sent as a source. The store entry water_viscosity_293k is E3 and says only 'of order 0.001 Pa s, ~2 %/K': this item is a numeric entry with temperature as a condition, the 5 % eta test of study amr needs it."
+    },
+    {
+      "id": "tweez300_pattern_plays_at_gui_switching_rate",
+      "fact": "A Tweez300 pattern plays one point per Laser Beam Multiplexing 'Switching rate' tick. On 2026-11-22 the GUI switching rate read 50000 Hz, not the 10000 Hz in bench.yaml, so a nominal 25 Hz pattern of 400 points moved the bead at 125.0 Hz. The person at the bench chose to keep 50000.",
+      "kind": "measurement",
+      "how": "exp-amr played the pattern with connect\\amr_osc.py and measured the bead frequency from the record; the rate was read from the Laser Beam Control window. log-amr read the report and PROGRESS.md, not the record.",
+      "source": {"type": "run", "path": "D:\\automeasure\\runs\\amr_20261122\\001_test_25Hz (reported by exp-amr); D:\\automeasure\\amr\\PROGRESS.md 19:30 row", "sha256": "n/a: the run folder was not hashed by log-amr"},
+      "for_store": true,
+      "note": "Reported by exp-amr, checked against the PROGRESS row only. connect\\amr_osc.py now reads the GUI rate and refuses on a mismatch; ot_sine.py and run_pattern.py do not."
+    },
+    {
+      "id": "trap_stiffness_13_percent_lower_while_pattern_plays",
+      "fact": "For a 5 um PS bead in water at laser level 0.05, strength 0.8, 100x oil, the trap stiffness during a playing Tweez300 pattern (switching rate 50000/s) was 4.71 +- 0.09 pN/um from the thermal residual inside the driven records, against 5.28 pN/um from the 60 s passive records before and after (5.37 and 5.18 individually; 11-13 % lower). The Stokes-Faxen friction divided by the driven tau gives 4.70 pN/um. Using the passive k puts eta at 1.081 +- 0.030 instead of 0.965 +- 0.023 mPa s (+12 %). k_var from the residual variance is biased high by camera blur and extra noise (sim-amr: +1 to +7 %), so k_on may be nearer 4.4-4.7 pN/um.",
+      "kind": "measurement",
+      "how": "exp-amr (residual variance) and cmp-amr (joint fit of the five driven records); numbers read by log-amr from amr\\README.md and amr\\ROUNDS.md rounds 14, 14b, 14c (cmp-amr final) and from out\\compare_b1_results.json.",
+      "source": {"type": "run", "path": "D:\\automeasure\\amr\\out\\compare_b1_results.json; D:\\automeasure\\amr\\out\\exp_b1_residual.json; D:\\automeasure\\amr\\README.md", "sha256": "02830630ce21ef5651c62c395462a6e6c7f508b1ecf6e2a3511749ffc20ac428 (compare_b1_results.json); 6d1826771cf634b2ffc654f596374a65f9a6262ecfae387bc9b503dc378b1189 (exp_b1_residual.json); e6c3fad5abd3c21a126f424533633f663d8058223b0ae8019550a361e1e9e69b (README.md); 2ed8a6e51cd952e91e29121664cd8ae0adc86b9c53250f7689be087903b97fbd (ROUNDS.md)"},
+      "for_store": true,
+      "note": "OPEN: the cause is untested. Suspected beam blanking (about 3 us per switch at 50000 switches/s: 85 % duty predicts 0.85, measured 0.87). Route to close it: (1) a null-pattern record (a zero-amplitude pattern playing, bead passive) at the same switching rate; (2) a stiff-trap reference series (high laser level, tau < 1 ms) to measure the trap's own amplitude and phase transfer against frequency. One bead, one day. Gap A-02 in reviews\\GAPS.md."
+    },
+    {
+      "id": "water_eta_oscillating_trap_5um_ps_b1",
+      "fact": "Oscillating-trap microrheology of MilliQ water with one 5 um PS bead at h/a 8.0 +- 0.6, 100x oil, A 0.25 um, 1, 3, 10, 25 and 50 Hz: tau 10.300 +- 0.083 ms, eta = G''/w 0.965 +- 0.023 mPa s and eta = k tau mu / (6 pi a) 0.958 +- 0.021 mPa s, against water 0.955 mPa s at 22 C (with the passive k 5.28 pN/um instead: 1.081 +- 0.030; with sim-amr's k_var bias range, +1 to +7 % on k_on: 0.90-0.955, central about 0.946); G' zero within about 1 mPa; instrument delay 1.322 +- 0.036 (stat) +- 0.055 (rate) ms. The water temperature was not measured and 22 C is assumed (-2.4 % per K).",
+      "kind": "measurement",
+      "how": "exp-amr recorded the bead and cmp-amr fitted the five records with the wall-reduced unsteady-drag model, one rate factor, k fixed to the pattern-on value 4.71 pN/um. log-amr read the results file and README, did not rerun the fit.",
+      "source": {"type": "run", "path": "D:\\automeasure\\amr\\out\\compare_b1_results.json; D:\\automeasure\\runs\\amr_20261122; D:\\automeasure\\amr\\out\\exp_b1_summary.json", "sha256": "02830630ce21ef5651c62c395462a6e6c7f508b1ecf6e2a3511749ffc20ac428 (compare_b1_results.json); 08a2674a216dcb4ec6f019f6267c8b50982870cee904b24648ed3567f6760075 (exp_b1_summary.json)"},
+      "for_store": true,
+      "note": "Bead concentration, lot and age were not given by the person; sample exp_sample.json (sha256 283a3a8b373d12ba4dc8e5173eeb3943d488e6148f2b2fd27c70823ab5ce05f5). Valid only with the pattern-on k; the k_var bias range is carried as a range, not a correction (cmp-amr round 14c, replacing 14b's single 0.93); chi2/dof 2.23 and a 3.1 +- 1.2 % fall of eta from 10 to 50 Hz (2.2-3.8 sigma outside sim) are unexplained, instrumental suspected. Passive PSD tau_c and D were not usable on this bench (eta_D 0.80)."
+    },
+    {
+      "id": "operator_water_milliq_no_surfactant_amr_20261122",
+      "fact": "Sample of study amr: 5 um polystyrene fluorescent beads (ex 555 / em 605) in MilliQ water with no surfactant; bead concentration, imaging temperature, lot and sample age not given.",
+      "kind": "operator_statement",
+      "how": "exp-amr asked the person at the bench, 2026-11-22 19:20, and wrote the answers to amr\\exp_sample.json.",
+      "source": {"type": "operator", "path": "D:\\automeasure\\amr\\exp_sample.json (asked 2026-11-22 19:20, exp-amr, Kyu Hwan Choi at the bench)", "sha256": "283a3a8b373d12ba4dc8e5173eeb3943d488e6148f2b2fd27c70823ab5ce05f5"},
+      "for_store": true,
+      "note": "The unknowns are recorded as gaps A-01, not as values."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "artifact": "findings",
+  "schema_version": "0.1",
+  "seat": "main-tweezcal",
+  "on": "2026-11-17",
+  "delivered_to": "librarian_agent",
+  "items": [
+    {
+      "id": "tweez300_gui_calibration_per_objective_and_camera",
+      "fact": "The Tweez300 GUI calibration has two parts, the LCS-ICS transform (rotation, translation, scaling) and the magnification (pixel to micrometre). The vendor manual says it must be redone whenever the objective (magnification) or the camera mounting changes. Calibrations are attached to each camera. A new calibration is active but must be made default (Calibration/Make Default) to be used in later GUI sessions, and calibration can only be started with no traps or patterns active.",
+      "kind": "document_fact",
+      "how": "Read the User Manual, chapter Calibration with its Magnification and Beam Position sections (manual pages 35-40), with pdftotext -layout.",
+      "source": {"type": "document", "path": "C:\\Program Files\\Aresis\\Tweez300\\Manuals\\Tweez300UserManual.pdf", "sha256": "c37027cb62c1d23058018ec6e99c9d6f88f1fedb80d4b873e0b9f3d4fe4d1b0b"},
+      "for_store": true,
+      "note": "Supports kb:objective_change_invalidates_trap_calibration (E3, prior-project transfer) with this instrument's own manual. The manual also says beam-position calibration is for GUI placement; precise measurement needs the separate ROI calibration."
+    },
+    {
+      "id": "tweez300_saved_calibration_scales_kinetix_40x_60x_100x",
+      "fact": "Saved Tweez300 GUI calibrations for a Kinetix camera give a scale of 6.25195 px/um at 40x (0.160 um/px), 9.29522 px/um at 60x (0.108 um/px) and 15.4523 px/um at 100x (0.0647 um/px), dated 2025-03-25/26. Each is within 1 % of 6.5 um camera pixel / magnification.",
+      "kind": "document_fact",
+      "how": "Read the <Scale> and <CalibDate> fields of the three .twc files. The 1 % comparison is arithmetic: 6.5/M against 1/scale.",
+      "source": {"type": "document", "path": "C:\\Users\\Takatori lab\\Desktop\\Maintanance\\Calibrations\\OT\\20250320_40x_Kinetix.twc; ...\\20250320_60x_Kinetix.twc; ...\\20250320_100x_Kinetix.twc", "sha256": "7bf75695d64ea58ab46a52e6c32011c1bbac4087dd571479c183faba0ecb2310"},
+      "for_store": true,
+      "note": "The sha256 is the 40x file's. The 60x is a80ed9e0d956a3b127b3c89cb7ca094a6b4e0c369b6371cd86630c2d50fa4b6b and the 100x is b27a33690cedb4a7481b384d60766a678a2e126278ccf0ce44e4a49c28b2b095. The files say only 'Kinetix', so which of the two Kinetix cameras is not established. The beam position for 40x and 60x was not checked on the bench (GAPS T-03). The 40x lens on the nosepiece is a water-immersion lens (40x-WI)."
+    },
+    {
+      "id": "tweez300_starts_with_default_100x_calibration",
+      "fact": "On every start on 2026-11-17, Tweez300 GUI loaded its default calibration for the blue Kinetix (A24M723015), named 'Default', Description '100x', created 12/12/2025, scale 15.4522991234624 px/um, whatever objective was in the nosepiece.",
+      "kind": "document_fact",
+      "how": "Read the active per-camera calibration file. The GUI's Properties > Calibration was read by the experiment session at 09:12 and 09:27 (reported).",
+      "source": {"type": "document", "path": "C:\\Users\\Takatori lab\\AppData\\Roaming\\Aresis\\Tweez300\\ArTw300GUICAM_Kinetix A24M723015-PVCAM.camera", "sha256": "beb8502b3c9d387455062dd20ee5d223dd14848879fd8fb8e47caa1406b3e19d"},
+      "for_store": true,
+      "note": "So after any lens change, or any start with a lens other than the 100x, the trap coordinates are wrong until the matching calibration is loaded."
+    },
+    {
+      "id": "boot_power_off_signature_ti2_dmd_tweez300",
+      "fact": "Ti2 init error -5 (device Ti2-E__0 at dualcam_nis.cfg line 85), DMD 'InitDevice found 0 devices' and Tweez300 'No device found!' together meant the Ti2 controller, the DMD and the Tweez300 controller were powered off. After power-on all three answered (boot runs\\boot_20261117_093035, every step ok).",
+      "kind": "person_statement",
+      "how": "The person said so at the bench to the experiment session at 09:08, and the 09:30 boot passed after power-on.",
+      "source": {"type": "person", "recorded_at": "D:\\automeasure\\reviews\\PROBLEMS.md, entry 2026-11-17T09:05-0800 'Tweez300 start', field 'cause' (quote: \"they are turned off now\")"},
+      "for_store": true,
+      "note": "The same Tweez300 signature was seen on 2026-11-13 (memory)."
+    },
+    {
+      "id": "tweez300_close_warning_delay_over_10s",
+      "fact": "On a normal close, Tweez300's 'Do you really want to close the program?' warning took more than 10 s to appear on 2026-11-17, so a 10 s dialog wait missed it. shutdown.py waits 40 s.",
+      "kind": "unmeasured",
+      "how": "Seen by the experiment session; the exact delay was not timed.",
+      "source": {"type": "document", "path": "D:\\automeasure\\reviews\\PROBLEMS.md, entry 2026-11-17T09:05-0800, field 'fix used'", "sha256": "9626eefacd3bda0a8546fd73cf732023435e8b75036a38c40fe271b77fc5b92f"},
+      "for_store": false,
+      "note": "Listed so it is not lost. The delay is a lower bound only."
+    }
+  ]
+}

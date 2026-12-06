@@ -1,0 +1,219 @@
+{
+ "kind": "stage1_numerical_probe",
+ "qid": "sim-20261111-001",
+ "on": "2026-11-11",
+ "status": "FEASIBILITY PROBE -- not a result card. S3.0 refuses this question today: no declared configuration produces a wall mobility, and declaring one is the manager's write after the person chooses the model.",
+ "method": "Single-layer Stokeslet boundary-element solve of a rigid sphere above one no-slip plane wall. The Green's function is Blake's (1971) image system, so the wall is exact and only the sphere surface is discretised: graded rings of collocation points, refined toward the gap; point quadrature off the diagonal, the analytic flat-disc Stokeslet integral on it. The full 6x6 resistance matrix is solved and inverted, so the reported mobilities are the torque-free ones a freely rotating Brownian sphere has (the parallel one includes translation-rotation coupling). Three resolutions s = 1, 0.75, 0.55 (about 900, 1600, 2900 points); every mesh length scales with s; the answer is extrapolated linearly to s = 0.",
+ "provenance": "computed, deterministic. Uses the Stokes equations, the no-slip condition and Blake's image tensor; it uses no wall-mobility result (no Brenner series, no Goldman-Cox-Brenner, no Faxen expansion). Ran in the sim pixi environment in WSL Ubuntu-24.04 with --frozen, OUTSIDE the operator: no plan, no run log, no approval, because none exists for an undeclared model. The librarian was not queried (degraded path): no input number comes from the store; the only inputs are a = 1 and mu0 = 1.",
+ "interpreter": {
+  "python": "3.12.14",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "machine": "Takatorilab",
+  "environment": "pixi sim, --frozen, WSL Ubuntu-24.04",
+  "note": "numpy and scipy only; no HOOMD"
+ },
+ "script": {
+  "path": "simulation_agent/src/wall_bem_probe.py",
+  "sha256": "29d893ebda7fb237aa6832554bab7ff929e8838d8a1bc57a6d71fff62bc123f4"
+ },
+ "raw_output": {
+  "path": "simulation_agent/questions/sim-20261111-001/stage1_feasibility_raw.jsonl",
+  "sha256": "575e7ff0c21ba9785c7b5a93fbcbeef5837a94b37715d5dd115f030326cf43f7"
+ },
+ "error_kind": "discretisation, not statistical: no noise enters a deterministic solve. err = the larger of (linear minus quadratic extrapolation) and half the distance from the finest mesh to the extrapolation. It is an estimate, and it is weakest at h/a = 1.1 perpendicular, where the finest mesh still moves 3 per cent per refinement.",
+ "validation_without_wall": "free sphere: both ratios extrapolate to 1.0001 +- 0.001 of Stokes' 6*pi*eta*a, the only check here that leans on no wall result",
+ "table": [
+  {
+   "h_over_a": 1.1,
+   "mu_par_over_mu0": 0.443,
+   "mu_par_err": 0.0021,
+   "mu_perp_over_mu0": 0.087,
+   "mu_perp_err": 0.0033,
+   "points": [
+    923,
+    1623,
+    3015
+   ],
+   "raw_par": [
+    0.4353,
+    0.4372,
+    0.43879
+   ],
+   "raw_perp": [
+    0.07497,
+    0.07795,
+    0.08037
+   ]
+  },
+  {
+   "h_over_a": 1.2,
+   "mu_par_over_mu0": 0.5127,
+   "mu_par_err": 0.0013,
+   "mu_perp_over_mu0": 0.1576,
+   "mu_perp_err": 0.0022,
+   "points": [
+    890,
+    1578,
+    2930
+   ],
+   "raw_par": [
+    0.5078,
+    0.50901,
+    0.51001
+   ],
+   "raw_perp": [
+    0.14977,
+    0.15171,
+    0.15331
+   ]
+  },
+  {
+   "h_over_a": 1.5,
+   "mu_par_over_mu0": 0.6269,
+   "mu_par_err": 0.0011,
+   "mu_perp_over_mu0": 0.3121,
+   "mu_perp_err": 0.0014,
+   "points": [
+    865,
+    1551,
+    2885
+   ],
+   "raw_par": [
+    0.62297,
+    0.62399,
+    0.62474
+   ],
+   "raw_perp": [
+    0.30706,
+    0.30834,
+    0.30932
+   ]
+  },
+  {
+   "h_over_a": 2.0,
+   "mu_par_over_mu0": 0.7233,
+   "mu_par_err": 0.001,
+   "mu_perp_over_mu0": 0.4705,
+   "mu_perp_err": 0.0011,
+   "points": [
+    867,
+    1551,
+    2883
+   ],
+   "raw_par": [
+    0.7197,
+    0.7206,
+    0.72131
+   ],
+   "raw_perp": [
+    0.46643,
+    0.46747,
+    0.46828
+   ]
+  },
+  {
+   "h_over_a": 3.0,
+   "mu_par_over_mu0": 0.8149,
+   "mu_par_err": 0.001,
+   "mu_perp_over_mu0": 0.6373,
+   "mu_perp_err": 0.0011,
+   "points": [
+    867,
+    1551,
+    2883
+   ],
+   "raw_par": [
+    0.81147,
+    0.81234,
+    0.81303
+   ],
+   "raw_perp": [
+    0.63346,
+    0.63444,
+    0.6352
+   ]
+  },
+  {
+   "h_over_a": 5.0,
+   "mu_par_over_mu0": 0.8883,
+   "mu_par_err": 0.001,
+   "mu_perp_over_mu0": 0.7782,
+   "mu_perp_err": 0.0011,
+   "points": [
+    867,
+    1551,
+    2883
+   ],
+   "raw_par": [
+    0.8848,
+    0.88567,
+    0.88636
+   ],
+   "raw_perp": [
+    0.77439,
+    0.77536,
+    0.77611
+   ]
+  },
+  {
+   "h_over_a": 10.0,
+   "mu_par_over_mu0": 0.9439,
+   "mu_par_err": 0.001,
+   "mu_perp_over_mu0": 0.888,
+   "mu_perp_err": 0.0011,
+   "points": [
+    867,
+    1551,
+    2883
+   ],
+   "raw_par": [
+    0.94045,
+    0.94132,
+    0.942
+   ],
+   "raw_perp": [
+    0.88418,
+    0.88515,
+    0.8859
+   ]
+  },
+  {
+   "h_over_a": 20.0,
+   "mu_par_over_mu0": 0.9719,
+   "mu_par_err": 0.001,
+   "mu_perp_over_mu0": 0.9439,
+   "mu_perp_err": 0.0011,
+   "points": [
+    867,
+    1551,
+    2883
+   ],
+   "raw_par": [
+    0.96848,
+    0.96935,
+    0.97004
+   ],
+   "raw_perp": [
+    0.94004,
+    0.94101,
+    0.94176
+   ]
+  }
+ ],
+ "what_it_does_not_test": [
+  "the physics: it solves the same Stokes-flow-with-no-slip problem the theory solves analytically, so agreement tests the theory's series and approximations; only the experiment tests whether a real coverslip is a no-slip wall for a real bead",
+  "anything Brownian: no thermal noise, no trap, no camera, so nothing about whether the experiment's analysis recovers a mobility",
+  "Blake's tensor itself, which is taken as given"
+ ],
+ "options_weighed": {
+  "boundary_element_with_wall_image": "RECOMMENDED. numpy and scipy already in the sim environment, no lock change; covers 1.1 to 20; minutes per height; deterministic.",
+  "mpcd_in_hoomd": "built into the pinned HOOMD 7.2.0 (hoomd.mpcd, ParallelPlates no-slip bounce-back), measured at about 1e7 particle-steps/s on this CPU. Includes thermal fluctuations, but a resolved sphere needs a rigid bead shell, the gap at h/a = 1.1 is a fraction of a collision cell, and periodic images bias the mobility by order a/L (about 18 per cent at L = 16a), larger than the wall effect at h/a = 20. Estimated days of CPU per few per cent per height, over the 2 h ceiling, so a person's approval per run.",
+  "bd_with_height_dependent_mobility": "cheap, but reproduces whatever mobility it is given; useful only as a check of the experiment's analysis (spurious drift, MSD or trapped-fluctuation fits). Best fed from the boundary-element table rather than from the theory, as an optional second stage."
+ },
+ "what_would_make_it_a_result": [
+  "the person chooses the method",
+  "manager registers the observable and declares a configuration (proposed id stokes_bem_sphere_wall, output_independent_of_input true)",
+  "a plan through the gate, the script run through the operator, then a result card"
+ ]
+}

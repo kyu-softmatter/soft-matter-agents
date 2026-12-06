@@ -1,0 +1,21 @@
+{
+  "entry_id": "slit_superposition_agreed_with_tracked_sphere",
+  "schema_version": "0.1",
+  "kind": "claim",
+  "claim": "Tracking one uncharged PMMA sphere between two parallel walls with video microscopy and optical tweezers, Lin, Yu and Rice (2000) found the hindered diffusivity in quantitative agreement with adding the drag of each wall independently, and inferred that leaving out the coupled pressure and velocity reflections between the walls underestimates the wall's effect on the drag.",
+  "validity_conditions": "An experiment, read from its abstract only: density-matched fluid, no sedimentation, no electrostatic particle-wall forces, hindered diffusion against distance from the walls. The sphere size, the wall spacing and the size of the underestimate are not in the abstract and not entered. So this says superposition worked in that experiment; it does not say at which spacing it stops working.",
+  "source": "literature:src_lin_yu_rice_2000_sphere_between_two_walls",
+  "subject": [
+    {
+      "kind": "observable",
+      "id": "tracer_diffusivity"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "peer_reviewed",
+  "source_ref": "src_lin_yu_rice_2000_sphere_between_two_walls",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}

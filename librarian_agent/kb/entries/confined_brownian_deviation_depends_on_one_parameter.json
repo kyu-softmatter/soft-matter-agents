@@ -1,0 +1,21 @@
+{
+  "entry_id": "confined_brownian_deviation_depends_on_one_parameter",
+  "schema_version": "0.1",
+  "kind": "claim",
+  "claim": "For micrometre spheres diffusing in water between two walls, Faucheux and Libchaber (1994) observed deviations from Stokes-Einstein that, across bead diameters and wall separations, depend on a single dimensionless parameter, and compared them with numerical predictions.",
+  "validity_conditions": "An experiment, read from its abstract only. Which parameter, the sizes, the spacings and how well the predictions agreed are not in the abstract and not entered.",
+  "source": "literature:src_faucheux_libchaber_1994_confined_brownian",
+  "subject": [
+    {
+      "kind": "observable",
+      "id": "tracer_diffusivity"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "peer_reviewed",
+  "source_ref": "src_faucheux_libchaber_1994_confined_brownian",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}

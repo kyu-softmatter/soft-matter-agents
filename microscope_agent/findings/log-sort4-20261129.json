@@ -1,0 +1,79 @@
+{
+  "artifact": "findings",
+  "schema_version": "0.1",
+  "seat": "log-sort4",
+  "on": "2026-11-29",
+  "delivered_to": "librarian_agent",
+  "items": [
+    {
+      "id": "sort4_bench_drift_free_beads_20261129",
+      "fact": "Sample drift in the sealed sedimented-bead chamber at 100x, 2026-11-29 12:25-12:29: (+0.155, -0.074) um/s = 0.17 um/s at -25 deg from the x axis, uniform over the field to +-0.03 um/s (7 free-bead tracks of run_122849). It had changed by 12:29 relative to 12:25, so a drift number does not carry between runs. An earlier 0.3 um/s was biased by static border artefacts counted as beads.",
+      "kind": "observable_value",
+      "how": "sort4_live drift and run, tracker on free beads only (edge and debris dropped); numbers taken from cmp-sort4's ROUNDS 7-9 and sort4\\README.md section 10; not recomputed by log-sort4. Limits: one chamber, one afternoon; no sha256 taken for the run folder.",
+      "source": {
+        "type": "document",
+        "path": "D:\\automeasure\\sort4\\ROUNDS.md",
+        "sha256": "90b8d3f775ba3060fc3bdd5ca8fa559dadae42939906b586e61a0f0c1a6e3a4a"
+      },
+      "for_store": false
+    },
+    {
+      "id": "sort4_blue_kinetix_map_beam_walk_20261129",
+      "fact": "Blue Kinetix map at 100x from a 3 um beam walk of a held bead: 0.0645 / 0.0640 um/px (x / y). cmp-sort4 found a residual position-proportional scale error of about 1.4 % (blue image too small, pulled toward the trap origin), because a 3 um walk cannot fix the scale better than ~1.5 %. Red Kinetix: 0.0659 / 0.0646 um/px.",
+      "kind": "observable_value",
+      "how": "connect\\sort4_blue_from_walk.py, connect\\register_red.py; offsets from sort4\\compare4_bluereg.py (n = 8 S4 beads against bright field; control red GREEN vs BF n = 22, offset 0.00, -0.09 um). Limits: the red value is exp-sort4's report (PROGRESS.md), not re-derived.",
+      "source": {
+        "type": "document",
+        "path": "D:\\automeasure\\sort4\\README.md",
+        "sha256": "ce3d08f6a76ec30a540cc6668e82c4ceb82904595022207665d037887e737801"
+      },
+      "for_store": false
+    },
+    {
+      "id": "sort4_bead_labels_dye_ratio_and_555_peak_20261129",
+      "fact": "On the bench, the red-over-blue dye log-ratio separates S4 (488/520 PS 5 um; +3.6 to +4.2) from S1/S2 (555/605 PS; -1.2 to -1.3). Within the red beads two populations by 555 peak: dim (n 40, median 907) and bright (n 19, median 3965), no overlap, while the fluorescence diameter overlaps. The person's mapping: bright = S1 (4 um), dim = S2 (3 um).",
+      "kind": "observable_value",
+      "how": "6 fields, 177 bead rows (exp-sort4 sizes.csv), cmp-sort4's ROUNDS 10-13 and sort4\\classify4_bench.py; not recomputed by log-sort4. Limits: the S1/S2 assignment rests on the person's reading of the red gallery, not on a certificate of the beads.",
+      "source": {
+        "type": "document",
+        "path": "D:\\automeasure\\sort4\\ROUNDS.md",
+        "sha256": "90b8d3f775ba3060fc3bdd5ca8fa559dadae42939906b586e61a0f0c1a6e3a4a"
+      },
+      "for_store": false
+    },
+    {
+      "id": "sort4_single_field_pick_rate_bench_20261129",
+      "fact": "Single-field pick-and-place of 3-5 um beads with one trap at 100x, laser level 0.05, strength 0.8, 10 um/s stepped carry: 3.97 picks/min between first and last pick (2.8 +- 1.3 over the run_122849), 13-19 s per pick, 5/5 placed, 0 lost on sparse fields. Bench-tuned sim (3.2 s snap sets + ~1.4 s overhead): 3.75-3.97 picks/min. The 2026-11-28 sim figure of 9-13 picks/min used 0.6 s snaps and is not a bench prediction. 3x3 full sort: predicted ~1.9/min, bench 1.0-1.4/min.",
+      "kind": "observable_value",
+      "how": "sort4_live run, README section 10; sim_bench4 runs by sim-sort4; not recomputed by log-sort4. Limits: operational result of one study, not a physical constant.",
+      "source": {
+        "type": "document",
+        "path": "D:\\automeasure\\sort4\\README.md",
+        "sha256": "ce3d08f6a76ec30a540cc6668e82c4ceb82904595022207665d037887e737801"
+      },
+      "for_store": false
+    },
+    {
+      "id": "tweez300_laser_cap_06_operator_20261129",
+      "fact": "2026-11-29 17:05 the person (at the bench) raised max_level in D:\\Kyu Hwan Choi\\REA\\tweez300\\laser_limits.json from 0.1 to 0.6 ('yes', '10 traps!!!', 'change the laser power yourself'), and after a 10-trap run stopped at ~17:08 on a saturated bright spot at the held bead (laser 0.57; NIR leak into the camera or heating, unsettled), chose to keep 0.6 ('Keep 0.6').",
+      "kind": "person_statement",
+      "how": "read laser_limits.json (_changed_2 quotes the person); the run and the choice are exp-sort4's report. Limits: heating at 0.57 is unmeasured.",
+      "source": {
+        "type": "person",
+        "recorded_at": "laser_limits.json field _changed_2 (D:\\Kyu Hwan Choi\\REA\\tweez300\\laser_limits.json), sha256 447f2d10c8a07b6d"
+      },
+      "for_store": true
+    },
+    {
+      "id": "sort4_chamber_tween20_operator_20261129",
+      "fact": "2026-11-29 12:05 the person said Tween 20 0.05 % had been added to the sort4 chamber (the 0.01 % proposed in QUERY.md was not used). Not yet confirmed in writing.",
+      "kind": "person_statement",
+      "how": "relayed in exp-sort4's PROGRESS.md; not read from the person by log-sort4. Limits: reported only; listed as gap S4-06.",
+      "source": {
+        "type": "person",
+        "recorded_at": "sort4\\PROGRESS.md, 2026-11-29 12:05 line (exp-sort4's record), sha256 0c8c1354e2118209"
+      },
+      "for_store": false
+    }
+  ]
+}

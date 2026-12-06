@@ -1,0 +1,49 @@
+{
+  "card": "goal",
+  "schema_version": "0.1",
+  "id": "goal-sim-20261111-001-r1",
+  "qid": "sim-20261111-001",
+  "thread": "solo-sim-20261111-001",
+  "round": 0,
+  "revision": 1,
+  "author": "simulation_agent",
+  "created_at": "2026-11-11T21:30:00Z",
+  "status": "DRAFT",
+  "purpose": "characterize",
+  "intent": "explore",
+  "observable": {
+    "name": "wall_mobility_ratio"
+  },
+  "targets": [
+    {
+      "metric": "wall_mobility_ratio",
+      "kind": "decade_resolution",
+      "value": 1,
+      "unit": "count",
+      "note": "the ratios run from about 0.08 to 0.97 over the asked range, so a decade target is too loose to say anything; a target in per cent is the person's to set. The feasibility probe below reaches about one per cent without being asked to."
+    }
+  ],
+  "constraint_notes": [
+    "observable wall_mobility_ratio: NOT IN contracts/observables.json. The sphere's translational mobility parallel and perpendicular to one no-slip plane wall, each divided by its free-solution value, against the centre height over the radius. An unregistered name is an ordering, not a refusal: it is requested from the manager seat with this card.",
+    "asked by the root session 'Wall effects on particle mobility' (local_54710873) on 2026-11-11, relaying the person: how a flat wall changes the mobility of a sphere in an otherwise unbounded Newtonian fluid, with an experiment, a simulation and a comparison of both against literature theory. The comparison is the root seat's; this card is the simulation leg only",
+    "range: centre height over radius from about 1.1 to 20, both directions",
+    "S3.0 REFUSES TODAY: no configuration in contracts/capabilities/simulation.json produces this observable. bd_overdamped and its trapped variants use the free-solution mobility with no hydrodynamic interaction, so a wall potential there blocks the sphere and never slows it",
+    "a simulation that reproduces theory it was handed proves nothing; the method chosen must either solve the fluid itself or say plainly that it tests only the measurement pipeline",
+    "choosing how hydrodynamics enters is a change of physical model and so the person's; declaring the configuration and registering the observable are the manager seat's writes to contracts/",
+    "no number from this question becomes a focus target, a height setpoint or a limit on the instrument"
+  ],
+  "priority": [
+    "physical_feasibility",
+    "evidence_grade",
+    "target_accuracy",
+    "cost"
+  ],
+  "requested_by": "human",
+  "numbers": [],
+  "assumptions": [],
+  "kb_refs": [],
+  "kb_gaps": [],
+  "degraded": [
+    "librarian_agent"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "entry_id": "rotational_wall_correction_matters_only_much_closer",
+  "schema_version": "0.1",
+  "kind": "claim",
+  "claim": "Using optical tweezers, Leach et al. (2009) confirmed Faxen's translational wall correction and measured the rotational one for the first time, finding the rotational correction is needed only at particle-wall separations an order of magnitude shorter than the translational one.",
+  "validity_conditions": "An experiment, read from the abstract only. The rotational correction formula, the separations and the particle size are not in the abstract and not entered, and no rotational wall-mobility formula was found in any source read this session: rotation near a wall is a gap beyond this qualitative statement.",
+  "source": "literature:src_leach_2009_faxen_translation_rotation",
+  "subject": [
+    {
+      "kind": "quantity",
+      "id": "rotational_diffusivity"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "peer_reviewed",
+  "source_ref": "src_leach_2009_faxen_translation_rotation",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}

@@ -1,0 +1,14 @@
+{
+  "source_id": "src_faucheux_libchaber_1994_confined_brownian",
+  "kind": "peer_reviewed",
+  "identifier": "L. P. Faucheux, A. J. Libchaber, \"Confined Brownian motion\", Phys. Rev. E 49, 5158-5163 (1994). DOI 10.1103/PhysRevE.49.5158.",
+  "accessed": "2026-11-11",
+  "delivered_by": "ABSTRACT ONLY, read on the APS abstract page by this seat. The full text was not read (subscription).",
+  "doi": "10.1103/PhysRevE.49.5158",
+  "url": "https://doi.org/10.1103/PhysRevE.49.5158",
+  "publication_status": "PEER REVIEWED (Phys. Rev. E, June 1994).",
+  "grade_rule": "E3, grade_tag peer_reviewed, for what the abstract states and nothing else.",
+  "license_note": "Abstract paraphrased; no text reproduced.",
+  "method_as_stated": "Microscopic observation of micrometre-sized spheres diffusing in water between two walls; deviations from Stokes-Einstein compared with numerical predictions.",
+  "not_entered": "Which single dimensionless parameter the deviations depend on, the bead sizes, the wall spacings and how well theory agreed: not in the abstract. The superposition formula commonly credited to this paper is entered from src_millan_2023_confined_brownian_simulations, which cites it, not from here."
+}

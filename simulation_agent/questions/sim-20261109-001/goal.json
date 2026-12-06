@@ -1,0 +1,294 @@
+{
+ "card": "goal",
+ "schema_version": "0.1",
+ "round": 0,
+ "revision": 1,
+ "author": "simulation_agent",
+ "created_at": "2026-11-09T18:00:00Z",
+ "status": "DRAFT",
+ "requested_by": "human",
+ "intent": "confirm",
+ "id": "goal-sim-20261109-001-r1",
+ "qid": "sim-20261109-001",
+ "thread": "solo-sim-20261109-001",
+ "caller_id": "sim-20261109-001:v1:s2",
+ "purpose": "characterize",
+ "observable": {
+  "name": "trapped_particle_drag_offset"
+ },
+ "targets": [
+  {
+   "metric": "trap_stiffness",
+   "kind": "uncertainty",
+   "value": 0.1,
+   "unit": "1",
+   "note": "the person's, 2026-11-09: 'Within about 10 %', on the drag coefficient at each height. In this model the drag coefficient and the trap stiffness enter only as their ratio gamma/k_t, so the relative error of a recovered drag coefficient equals the relative error of a recovered stiffness for the same record: the one metric this configuration's A2 reads, trap_stiffness, carries it. Viscosity cancels out of a ratio of drags. A target is a decision and carries no grade (5.3.1)"
+  }
+ ],
+ "priority": [
+  "physical_feasibility",
+  "target_accuracy",
+  "evidence_grade",
+  "cost"
+ ],
+ "degraded": [],
+ "numbers": [
+  {
+   "name": "bead_diameter",
+   "value": 5,
+   "unit": "um",
+   "source": "kb:tracer_diameter_measured",
+   "grade": "E2",
+   "precision": "significant_figures",
+   "note": "the SI anchor: the particle in the bottle, measured directly. Sets the drag through Stokes and the soft end of the stiffness sweep through the thermal width"
+  },
+  {
+   "name": "temperature",
+   "value": 293,
+   "unit": "K",
+   "source": "kb:lab_ambient_temperature",
+   "grade": "E3",
+   "precision": "significant_figures",
+   "note": "a parameter of the noise amplitude and realised exactly by the model, not a thermostat setpoint. The room's reading; nothing actuates the sample (kb:sample_temperature_not_actuated)"
+  },
+  {
+   "name": "viscosity",
+   "value": 0.001,
+   "unit": "Pa*s",
+   "source": "kb:water_viscosity_293k",
+   "grade": "E3",
+   "precision": "order_of_magnitude",
+   "note": "pure water, validity 288 to 298 K and the temperature above is inside it. THE ENTRY SAYS `of order` one mPa s, so this is one significant figure and the precision below says so"
+  },
+  {
+   "name": "diffusivity",
+   "value": 0.09,
+   "unit": "um^2/s",
+   "source": "computed:stokes_einstein",
+   "grade": "E4",
+   "precision": "order_of_magnitude",
+   "formula": "k_B*temperature/(3*pi*viscosity*bead_diameter)",
+   "inputs": [
+    "temperature",
+    "viscosity",
+    "bead_diameter"
+   ],
+   "note": "the free diffusivity of the anchor sphere. Here it is not the observable but the noise scale: it sets how long the offset must be averaged"
+  },
+  {
+   "name": "diffusive_time",
+   "value": 300,
+   "unit": "s",
+   "source": "computed:tau_d",
+   "grade": "E4",
+   "precision": "order_of_magnitude",
+   "formula": "bead_diameter**2/diffusivity",
+   "inputs": [
+    "bead_diameter",
+    "diffusivity"
+   ],
+   "note": "kb:tau_d's relation, carried for CONTRAST and not as a bound. Under a trap it is no longer the shortest characteristic time, and the two relaxation times below are two to five decades under it -- which is exactly why bd_overdamped's A1 cannot be reused here"
+  },
+  {
+   "name": "offset_over_sigma_min",
+   "value": 1,
+   "unit": "1",
+   "source": "assumed:a_speed_decades",
+   "grade": "E5",
+   "precision": "order_of_magnitude",
+   "note": "the dimensionless sweep variable is the offset in thermal widths, gamma*v/sqrt(k_B*temperature*trap_stiffness), because that and not the speed is what sets the per-frame signal to noise. At 1 the offset is buried in the fluctuation and only averaging recovers it"
+  },
+  {
+   "name": "offset_over_sigma_max",
+   "value": 100,
+   "unit": "1",
+   "source": "assumed:a_speed_decades",
+   "grade": "E5",
+   "precision": "order_of_magnitude",
+   "note": "two decades up, where a single frame already shows the offset. The SPEED this becomes depends on the stiffness, so the speed is an A7 interval per corner and not one number here"
+  },
+  {
+   "precision": "order_of_magnitude",
+   "name": "trap_stiffness_min",
+   "value": 0.4,
+   "unit": "pN/um",
+   "source": "assumed:a_stiffness_range_is_the_benchs",
+   "grade": "E5",
+   "note": "the soft end, about seven times under the stiffness the bench session reported best for this bead (about 3 pN/um at 20 um/s, not read through the librarian). A planning range, not an estimate"
+  },
+  {
+   "precision": "order_of_magnitude",
+   "name": "trap_stiffness_max",
+   "value": 40,
+   "unit": "pN/um",
+   "source": "assumed:a_stiffness_range_is_the_benchs",
+   "grade": "E5",
+   "note": "about thirteen times over the bench best: two decades in all, three levels a decade apart (0.4, 4 and 40), the middle one within a third of the bench value. The model has no maximum trap force, so the top level may exceed what a real trap holds on a 5 um bead; that is A7's to say, not this range's"
+  },
+  {
+   "name": "sigma_over_diameter_soft_corner",
+   "value": 0.02,
+   "unit": "1",
+   "source": "computed:sigma_over_diameter_soft_corner",
+   "grade": "E5",
+   "formula": "(k_B*temperature/trap_stiffness_min)**0.5/bead_diameter",
+   "inputs": [
+    "temperature",
+    "trap_stiffness_min",
+    "bead_diameter"
+   ],
+   "precision": "order_of_magnitude",
+   "note": "the thermal width at the soft end as a fraction of the diameter"
+  },
+  {
+   "name": "trap_relaxation_time_max",
+   "value": 0.1,
+   "unit": "s",
+   "source": "computed:trap_relaxation_time_max",
+   "grade": "E5",
+   "formula": "3*pi*viscosity*bead_diameter/trap_stiffness_min",
+   "inputs": [
+    "viscosity",
+    "bead_diameter",
+    "trap_stiffness_min"
+   ],
+   "precision": "order_of_magnitude",
+   "note": "gamma/k_t at the soft end: the longest relaxation time, which sets the record length"
+  },
+  {
+   "name": "trap_relaxation_time_min",
+   "value": 0.001,
+   "unit": "s",
+   "source": "computed:trap_relaxation_time_min",
+   "grade": "E5",
+   "formula": "3*pi*viscosity*bead_diameter/trap_stiffness_max",
+   "inputs": [
+    "viscosity",
+    "bead_diameter",
+    "trap_stiffness_max"
+   ],
+   "precision": "order_of_magnitude",
+   "note": "gamma/k_t at the stiff end: the shortest characteristic time, which sets the timestep"
+  }
+ ],
+ "assumptions": [
+  {
+   "rationale_id": "a_stiffness_range_is_the_benchs",
+   "statement": "The range 0.4 to 40 pN/um is two decades that contain the stiffness the bench session reported as best for this bead (about 3 pN/um). That figure was not read through the librarian, so the range is a planning choice and not an estimate.",
+   "numbers": [
+    "trap_stiffness_min",
+    "trap_stiffness_max"
+   ],
+   "falsifier": "the person giving a different range, or a measured stiffness entering the store; either is a revision",
+   "gap_ref": "trap_stiffness_absent"
+  },
+  {
+   "rationale_id": "a_speed_decades",
+   "statement": "The person has not given a speed range for the simulation. The dimensionless offset in thermal widths is what the statistics depend on, so the sweep is stated in it and A7 turns it into a speed interval at each stiffness. One to a hundred spans buried-in-noise to visible-per-frame. The bench's own point (20 um/s at about 3 pN/um) is about eight thermal widths, inside that range; that figure is from the bench session and unsourced.",
+   "numbers": [
+    "offset_over_sigma_min",
+    "offset_over_sigma_max"
+   ],
+   "falsifier": "a person's speed range replaces both ends; and on the bench the upper end is cut by trap escape, which this purely harmonic model cannot see and A7 records as a limit of the model rather than of the protocol",
+   "gap_ref": "flow_speed_absent"
+  }
+ ],
+ "kb_refs": [
+  {
+   "entry_id": "tracer_diameter_measured",
+   "grade": "E2",
+   "kb_version": "kbv-d027f44dadc0",
+   "claim": "The particles in the bottle in use have a diameter of 5 micrometres, with a coefficient of variation no greater than 2 per cent, measured directly by the operator on 2026-09-19."
+  },
+  {
+   "entry_id": "lab_ambient_temperature",
+   "grade": "E3",
+   "kb_version": "kbv-d027f44dadc0",
+   "claim": "The laboratory's ambient temperature is 20 degrees Celsius, read off a thermometer by the operator. It is a reading and not a setpoint, and it is the room's rather than the sample's."
+  },
+  {
+   "entry_id": "water_viscosity_293k",
+   "grade": "E3",
+   "kb_version": "kbv-d027f44dadc0",
+   "claim": "Dynamic viscosity of pure water near 293 K is of order one millipascal second, and it changes by roughly two percent per kelvin in that neighbourhood."
+  }
+ ],
+ "kb_gaps": [
+  {
+   "gap_id": "wall_drag_correction_absent",
+   "observable": "wall_drag_correction",
+   "kind": "absent",
+   "searched": [
+    "kb_query(observable='wall_drag_correction', purpose='characterize') against the service at kbv-d027f44dadc0, answered_from commit 3533e6f5",
+    "kb/entries",
+    "kb/exports"
+   ],
+   "nearest": [],
+   "near_names": [],
+   "kb_version": "kbv-d027f44dadc0",
+   "asked_by": "sim-20261109-001:v1:s2",
+   "asked_at": "2026-11-10T01:09:21+00:00",
+   "condition_range": {
+    "bead_diameter": {
+     "min": 5,
+     "max": 5,
+     "unit": "um"
+    }
+   }
+  },
+  {
+   "gap_id": "trapped_particle_drag_offset_absent",
+   "observable": "trapped_particle_drag_offset",
+   "kind": "absent",
+   "searched": [
+    "kb_query(observable='trapped_particle_drag_offset', purpose='characterize') against the service at kbv-d027f44dadc0, answered_from commit 3533e6f5",
+    "kb/entries",
+    "kb/exports"
+   ],
+   "nearest": [],
+   "near_names": [],
+   "kb_version": "kbv-d027f44dadc0",
+   "asked_by": "sim-20261109-001:v1:s2",
+   "asked_at": "2026-11-10T01:09:22+00:00"
+  },
+  {
+   "gap_id": "trap_stiffness_absent",
+   "observable": "trap_stiffness",
+   "kind": "absent",
+   "searched": [
+    "kb_query(observable='trap_stiffness', purpose='characterize') against the service at kbv-d027f44dadc0, answered_from commit 3533e6f5",
+    "kb/entries",
+    "kb/exports"
+   ],
+   "nearest": [],
+   "near_names": [],
+   "kb_version": "kbv-d027f44dadc0",
+   "asked_by": "sim-20261109-001:v1:s2",
+   "asked_at": "2026-11-10T01:09:22+00:00"
+  },
+  {
+   "gap_id": "flow_speed_absent",
+   "observable": "flow_speed",
+   "kind": "absent",
+   "searched": [
+    "kb_query(observable='flow_speed', purpose='characterize') against the service at kbv-d027f44dadc0, answered_from commit 3533e6f5",
+    "kb/entries",
+    "kb/exports"
+   ],
+   "nearest": [],
+   "near_names": [],
+   "kb_version": "kbv-d027f44dadc0",
+   "asked_by": "sim-20261109-001:v1:s2",
+   "asked_at": "2026-11-10T01:09:23+00:00"
+  }
+ ],
+ "constraint_notes": [
+  "the person's question, in the person's words from the bench session on 2026-11-09 and committed as I-20261109-scope-01 (ac871bda): purpose 'Quantify the wall effect' -- how drag on a trapped 5 um bead changes with height above the glass, and the height where the wall stops mattering; accuracy 'Within about 10 %'; if two goals conflict, 'Number of heights' gives way first",
+  "NO DECLARED CONFIGURATION HAS A WALL. bd_overdamped_trapped_uniform_flow is a bulk-drag model: its drag is 3*pi*eta*d at every height. So this simulation cannot produce a wall effect; it can plan the measurement of one. What it can establish is the precision with which a drag coefficient is recovered from a steady offset at a given stiffness, speed and record length, at the bulk drag and, by scaling, at any larger drag",
+  "a wall drag correction as a function of height is ABSENT from the store (gap wall_drag_correction_absent). The bench session's formula was said from memory and is not a number here. Without it no height can be turned into a drag, so this plan carries no per-height drag. Putting a height-dependent drag into the model is a change of the physical model, which is the person's to decide and is put to them with the plan",
+  "bench figures from the bench session are unsourced and enter no number here: free-water drag 0.0419 pN s/um, best stiffness about 3 pN/um at 20 um/s, trap heating lowering drag about 5.75 % per pN/um (one bead, about 20 % uncertain), piezo ripple about 0.1 um rms, 990 frames per second. The ripple and the heating are errors this model does not have; they are recorded as limits of the model, not simulated",
+  "the recovered drag is NOT evidence about any wall: gamma and k_t both go in and the estimator inverts the balance the integrator solved (output_independent_of_input is false for this configuration)",
+  "the person ranked the goals: if accuracy and the number of heights conflict, the number of heights gives way first. The simulation has no heights; the ranking is carried to the plan for the bench side"
+ ],
+ "intent_rationale": "the person's accuracy, 'Within about 10 %' (2026-11-09), is finer than explore's tie band of a factor of ten, so this question is confirm. A difference of one tenth is a result here and not a tie."
+}

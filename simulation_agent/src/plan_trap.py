@@ -46,13 +46,55 @@ MODEL = ("one overdamped sphere, a harmonic external potential of stiffness k_t 
          "no wall")
 
 
+# Per-question choices of the one-cell plan. Kept in code and not on the goal card because
+# goal.schema.json refuses a property it does not name, and the schema is the manager's.
+# A question absent here is what it was for sim-20260923-201: cell k3_o2 on NumPy trap_backend.
+OPTIONS = {
+    "sim-20261109-002": {
+        "smoke_cell": ("k2", "o2"),
+        "backend": "trap_hoomd_backend",
+        "why": "the error-bar check of sim-20261109-001: the same cell on the same engine with a record long enough to form blocks",
+    },
+    "sim-20261109-001": {
+        "smoke_cell": ("k2", "o2"),
+        "backend": "trap_hoomd_backend",
+        "why": ("the middle stiffness, 4 pN/um, is within a third of the bench's best (about 3 pN/um) and ten "
+                "thermal widths of offset at it comes to about 27 um/s, near the bench's 20 um/s; the person "
+                "asked for a HOOMD run"),
+    },
+}
+
+
+def _options(goal: dict) -> dict:
+    """Which cell the one-cell plan runs and on which engine, for a question that chose."""
+    o = OPTIONS.get(goal["qid"], {})
+    return {"cell": tuple(o.get("smoke_cell", SMOKE)), "backend": o.get("backend", "trap_backend")}
+
+
+def _cell_of(card: dict) -> tuple[str, str]:
+    """The (stiffness level, offset level) a rendered plan stands on, read from its own conditions."""
+    named = {c["parameter"]: c["number"] for c in card["conditions"]}
+    return tuple(named["trap_stiffness"].rsplit("_", 1)[-1:]) + tuple(named["offset_over_sigma"].rsplit("_", 1)[-1:])
+
+
+def _per_cent(goal: dict) -> str:
+    t = next(x["value"] for x in goal["targets"] if x.get("metric") == "trap_stiffness")
+    pc = t * 100
+    return f"{pc:g} per cent"
+
+
 def build(qid: str, created_at: str, revision: int) -> dict:
     goal = cards.load_goal(qid, revision)
+    opt = _options(goal)
+    PC = _per_cent(goal)
     S = cards.artifact_name("synthesis.json", revision)
     syn = __import__("json").loads((cards.question_dir(qid) / S).read_text())
     A3 = cards.artifact_name(f"axis_{CONFIG}_a3.json", revision)
-    k, o = SMOKE
+    k, o = opt["cell"]
     c = f"{k}_{o}"
+    n_cells = len(stiffness_levels(goal)) * len(O_LEVELS)
+    n_skipped = len(syn.get("rejected", []))
+    n_other = n_cells - n_skipped - 1
 
     wanted = [(S, n) for n in (
         "temperature", "viscosity", "bead_diameter", "target_relative_error", "particle_step_rate",
@@ -100,15 +142,15 @@ def build(qid: str, created_at: str, revision: int) -> dict:
         revision=revision, goal_id=goal["id"], synthesis_id=syn["id"],
         purpose=goal["purpose"], intent=goal["intent"],
         observable=cards.observable(goal["observable"]["name"]),
-        system_configuration={"config": CONFIG, "optical_path": None, "devices": ["trap_backend"], "model": MODEL},
+        system_configuration={"config": CONFIG, "optical_path": None, "devices": [opt["backend"]], "model": MODEL},
         targets=[dict(t) for t in goal.get("targets", [])],
         conditions=conditions,
         actions=[
-            {"id": "integrate", "device": "trap_backend",
+            {"id": "integrate", "device": opt["backend"],
              "action": "integrate one sphere from the trap centre with the flow on, for startup_discard plus "
                        "record_length, saving its unwrapped position at save_interval",
              "reversible": True, "parameters": [x["parameter"] for x in conditions], "tier": 1},
-            {"id": "estimate", "device": "trap_backend",
+            {"id": "estimate", "device": opt["backend"],
              "action": "after startup_discard: the mean along-flow displacement from the DECLARED trap centre, "
                        "with a block standard error over blocks of ten declared relaxation times and the OU "
                        "prediction beside it; the stiffness recovered through the drag and, separately, through "
@@ -116,7 +158,7 @@ def build(qid: str, created_at: str, revision: int) -> dict:
              "reversible": True, "parameters": ["startup_discard", "record_length", "save_interval"], "tier": 0},
         ],
         envelope_check=plan_card.envelope_check(numbers),
-        cost={"wall_clock": "about three minutes at the conservative rate; the smoke budget is five",
+        cost={"wall_clock": "the estimate in wall_clock_estimate, at the conservative rate; the smoke budget is five minutes",
               "numbers": ["wall_clock_estimate", "storage_estimate"],
               "note": "at the conservative end of A5's bracket, measured at 1000 particles. This run measures "
                       "the rate at N=1, which is its second purpose"},
@@ -137,18 +179,18 @@ def build(qid: str, created_at: str, revision: int) -> dict:
             {"id": "statistics_met", "metric": "relative_block_standard_error_of_drag_offset", "comparator": "<=",
              "target": "trap_stiffness", "window": "record_length, after startup_discard",
              "statement": "the person's target, which is on the UNCERTAINTY: the block standard error of the "
-                          "mean offset, as a fraction of it, at or below one per cent. The recovered stiffness is "
+                          f"mean offset, as a fraction of it, at or below {PC}. The recovered stiffness is "
                           "gamma*v over the offset, so its relative error is the offset's"},
             {"id": "recovered_stiffness_within_target", "metric": "relative_deviation_of_stiffness_recovered_through_drag",
              "comparator": "<=", "target": "trap_stiffness", "window": "record_length, after startup_discard",
-             "statement": "the recovered stiffness within one per cent of the declared one. STRICTER THAN THE "
+             "statement": f"the recovered stiffness within {PC} of the declared one. STRICTER THAN THE "
                           "TARGET AND DECLARED ANYWAY, because it is what `can the known stiffness be recovered` "
                           "asks in so many words. At the planned error it is met about three runs in four by "
                           "chance alone; see open_risks"},
         ],
         alternatives_rejected=[{"what": r["what"], "reason": r["reason"], "grounds": r["grounds"]}
                                for r in syn.get("rejected", [])] + [{
-            "what": "the seven other kept cells of the grid, in this revision",
+            "what": f"the {n_other} other kept cells of the grid, in this revision",
             "reason": "planned on a per-step cost that is a bracket three decades wide; this cell measures it, and "
                       "the sweep is the next revision's against the measured rate",
             "grounds": ["particle_step_rate"]}],
@@ -158,16 +200,19 @@ def build(qid: str, created_at: str, revision: int) -> dict:
             "integrator and the estimator; what carries information is the error model -- whether the block "
             "error agrees with sigma*sqrt(2*tau/T), in which the stiffness has cancelled.",
             "The two success criteria are not the same test. The target is on the uncertainty, and a cell sized "
-            "for one per cent of uncertainty recovers the stiffness within one per cent only about three times "
+            f"for {PC} of uncertainty recovers the stiffness within {PC} only about three times "
             "in four. A miss on recovered_stiffness_within_target with statistics_met is expected at that rate "
             "and is not the method failing; holding the deviation at 95 per cent would need about four times "
             "the record.",
-            "ONE CELL OF TWELVE. The slow row is refused at the conservative cost (S4 refusal card) and the "
-            "other seven kept cells wait for this run's measured rate. The sweep as a plan also meets a check "
+            f"ONE CELL OF {n_cells}. {n_skipped} cells are refused at the conservative cost (S4 refusal card) and the "
+            f"other {n_other} kept cells wait for this run's measured rate. The sweep as a plan also meets a check "
             "that cannot read it: check 40 reads only top-level conditions, so a window that varies across a "
             "sweep's points -- which varies_with permits -- has nowhere to stand. Raised to manager-simulation.",
-            "This runs on trap_backend, a NumPy Euler-Maruyama integrator, and not on HOOMD. The capability table "
-            "declares hoomd_backend; that field records which engine ran and moves after the run.",
+            ("This runs on trap_backend, a NumPy Euler-Maruyama integrator, and not on HOOMD. The capability table "
+             "declares hoomd_backend; that field records which engine ran and moves after the run.")
+            if opt["backend"] == "trap_backend" else
+            ("This runs on trap_hoomd_backend, which holds the trap as a harmonic bond to a fixed tether because HOOMD "
+             "has no harmonic external field, on the CPU build in WSL. It has not been run for this question."),
             "The trap is harmonic by declaration: no escape and no anharmonicity (A7). This cell's offset is ten "
             "thermal widths, about half a micrometre, well inside any real trap's range; the fast row is not.",
             "The viscosity is E3 and of order one millipascal second, and it cancels out of the recovered over "
@@ -349,7 +394,7 @@ def render(card: dict) -> str:
     """
     N = {n["name"]: n for n in card["numbers"]}
     q = lambda name: f"{N[name]['value']:g} {N[name]['unit']}"
-    k, o = SMOKE
+    k, o = _cell_of(card)
     c = f"{k}_{o}"
     L = [f"# {card['id']}: the smoke cell of a drag calibration", "",
          f"*Generated from the JSON beside this file, which is authoritative (P3). Status: {card['status']}.*", "",

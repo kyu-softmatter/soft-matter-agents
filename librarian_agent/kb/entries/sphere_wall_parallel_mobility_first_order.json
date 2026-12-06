@@ -1,0 +1,37 @@
+{
+  "entry_id": "sphere_wall_parallel_mobility_first_order",
+  "schema_version": "0.1",
+  "kind": "dimensionless_group",
+  "claim": "Truncated after its first-order term, the parallel wall correction is D_par/D_bulk = 1 - (9/16)(a/h), and the source states this truncation is good to within 1 per cent for h > 3a, h being the centre-to-wall distance.",
+  "symbol": "sphere_wall_parallel_mobility_first_order",
+  "formula": "1 - (9/16)*(radius/centre_height)",
+  "inputs": [
+    "radius",
+    "centre_height"
+  ],
+  "validity_conditions": "Rigid sphere, no slip on the sphere and on one infinite flat wall, Newtonian fluid at zero Reynolds number, no other particles, no other walls. The 1 per cent and the h > 3a are the review's statement and are the only accuracy any source read gives for the parallel far-field correction. Below 3a use the full series (sphere_wall_parallel_mobility_faxen_series), whose own range is not stated. Variables as in that entry.",
+  "validity": {
+    "centre_height_over_radius": {
+      "min": 3,
+      "unit": "1"
+    }
+  },
+  "source": "literature:src_pesce_2020_optical_tweezers_review",
+  "subject": [
+    {
+      "kind": "observable",
+      "id": "tracer_diffusivity"
+    },
+    {
+      "kind": "observable",
+      "id": "trapped_particle_drag_offset"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "peer_reviewed",
+  "source_ref": "src_pesce_2020_optical_tweezers_review",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}

@@ -1,0 +1,229 @@
+{
+  "artifact": "run_log",
+  "schema_version": "0.1",
+  "run_id": "run-20261109-001",
+  "plan_id": "plan-sim-20261109-001",
+  "plan_path": "simulation_agent/questions/sim-20261109-001/plan_simulation_sim-20261109-001.json",
+  "revision": 1,
+  "approval": {
+    "id": null,
+    "kind": null
+  },
+  "safety_policy_version": "1",
+  "stop_criteria": [
+    "step_displacement_diverged"
+  ],
+  "t0_wall": "2026-11-10T01:36:18.452409+00:00",
+  "t0_mono": 51.204211525,
+  "time_base_note": "Every offset is software: this side has no trigger counter and no device clock. Simulated time is a coordinate of the model, not a clock reading, so it is recorded in trajectory_meta.json rather than as this log's time base (4.6.9).",
+  "backend": "trap_hoomd_backend",
+  "events": [
+    {
+      "t_mono": 1.3e-05,
+      "time_base": "software",
+      "event": "gate",
+      "tier": 1,
+      "approval": {
+        "id": null,
+        "kind": null
+      },
+      "envelope": {
+        "status": "inside",
+        "target": "local",
+        "budget": "full",
+        "compared": [
+          {
+            "cost": "wall_clock_estimate",
+            "limit": "wall_clock_max",
+            "cost_si": 10.0,
+            "limit_si": 7200.0
+          },
+          {
+            "cost": "storage_estimate",
+            "limit": "storage_max",
+            "cost_si": 2e-06,
+            "limit_si": 10.0
+          }
+        ],
+        "exceeded": []
+      }
+    },
+    {
+      "t_mono": 7.6e-05,
+      "time_base": "software",
+      "event": "preflight",
+      "report": {
+        "backend": "trap_hoomd_backend",
+        "engine_build": {
+          "engine": "hoomd",
+          "version": "7.2.0",
+          "gpu": false,
+          "precision": [
+            64,
+            32
+          ],
+          "scheme": "hoomd.md.methods.Brownian (Euler-Maruyama)",
+          "trap": "hoomd.md.bond.Harmonic to a tether left out of the integration filter",
+          "flow": "hoomd.md.force.Constant on the bead"
+        },
+        "missing_parameters": [],
+        "seed": 1,
+        "n_particles": 1,
+        "steps_per_frame": 25,
+        "frames_expected": 130,
+        "total_simulated_time_si": 0.13,
+        "save_interval_divides_step": true,
+        "relaxation_time_si": 0.011780972450961723,
+        "timestep_over_relaxation_time": 0.003395305452627101,
+        "euler_maruyama_stable": true,
+        "predicted_offset_si": 3.534291735288517e-07,
+        "realised_offset_over_sigma": 11.113655726445835,
+        "declared_offset_over_sigma": 10.0,
+        "engine_parameters": {
+          "box_length": 20.0,
+          "integration_timestep": 1.3735034478141976e-07,
+          "trap_stiffness": 24720.035890921223,
+          "flow_force": 1747.3563709063678,
+          "kT": 1.0,
+          "gamma": 1.0,
+          "relaxation_time": 4.045301570000001e-05,
+          "predicted_offset": 0.07068583470577035,
+          "units": {
+            "length_si": 4.9999999999999996e-06,
+            "energy_si": 4.04530157e-21,
+            "time_si": 291.22606181772795,
+            "diffusivity_si": 8.584396548838734e-14,
+            "kT_reduced": 1.0,
+            "gamma_reduced": 1.0,
+            "note": "sigma = bead_diameter, epsilon = k_B*T, tau = sigma^2/D with D from Stokes-Einstein. kT and gamma are then both 1, which is the statement that the engine is given the bath and the particle rather than the diffusivity"
+          }
+        }
+      }
+    },
+    {
+      "t_mono": 0.228477,
+      "time_base": "software",
+      "event": "dispatch",
+      "action": "integrate",
+      "from": "actions[integrate]",
+      "handle": "trap_backend:1:7f9946d80590",
+      "state": "submitted",
+      "params": {
+        "temperature": {
+          "value_si": 293.0,
+          "unit_in_plan": "K",
+          "grade": "E3",
+          "from": "conditions[0].number -> numbers[temperature]"
+        },
+        "viscosity": {
+          "value_si": 0.001,
+          "unit_in_plan": "Pa*s",
+          "grade": "E3",
+          "from": "conditions[1].number -> numbers[viscosity]"
+        },
+        "bead_diameter": {
+          "value_si": 4.9999999999999996e-06,
+          "unit_in_plan": "um",
+          "grade": "E2",
+          "from": "conditions[2].number -> numbers[bead_diameter]"
+        },
+        "box_length": {
+          "value_si": 9.999999999999999e-05,
+          "unit_in_plan": "um",
+          "grade": "E5",
+          "from": "conditions[3].number -> numbers[box_edge_min]"
+        },
+        "trap_stiffness": {
+          "value_si": 4e-06,
+          "unit_in_plan": "pN/um",
+          "grade": "E5",
+          "from": "conditions[4].number -> numbers[trap_stiffness_k2]"
+        },
+        "offset_over_sigma": {
+          "value_si": 10.0,
+          "unit_in_plan": "1",
+          "grade": "E5",
+          "from": "conditions[5].number -> numbers[offset_over_sigma_o2]"
+        },
+        "flow_speed": {
+          "value_si": 2.9999999999999997e-05,
+          "unit_in_plan": "um/s",
+          "grade": "E5",
+          "from": "conditions[6].number -> numbers[flow_speed_k2_o2]"
+        },
+        "integration_timestep": {
+          "value_si": 4e-05,
+          "unit_in_plan": "s",
+          "grade": "E5",
+          "from": "conditions[7].number -> numbers[integration_timestep_k2_o2]"
+        },
+        "save_interval": {
+          "value_si": 0.001,
+          "unit_in_plan": "s",
+          "grade": "E5",
+          "from": "conditions[8].number -> numbers[save_interval_k2]"
+        },
+        "startup_discard": {
+          "value_si": 0.1,
+          "unit_in_plan": "s",
+          "grade": "E5",
+          "from": "conditions[9].number -> numbers[startup_discard_k2]"
+        },
+        "record_length": {
+          "value_si": 0.03,
+          "unit_in_plan": "s",
+          "grade": "E5",
+          "from": "conditions[10].number -> numbers[record_length_k2_o2]"
+        }
+      }
+    },
+    {
+      "t_mono": 0.228497,
+      "time_base": "software",
+      "event": "monitors_compiled",
+      "monitors": [
+        "step_displacement_diverged"
+      ],
+      "from": "stop_criteria"
+    },
+    {
+      "t_mono": 0.242619,
+      "time_base": "software",
+      "event": "complete",
+      "monitor": null,
+      "state": {
+        "state": "complete",
+        "initialised": true,
+        "handle": "trap_backend:1:7f9946d80590",
+        "steps_taken": 3250,
+        "simulated_time": 0.13,
+        "frames_saved": 131,
+        "fraction_of_planned_steps": 1.0,
+        "max_single_step_displacement": 4.695380718490098e-09,
+        "integration_wall_s": 0.22843881999999383,
+        "frame_readout_wall_s": 0.002875661999993895,
+        "frame_write_wall_s": null,
+        "max_absolute_coordinate": 3.6837732630474653e-07,
+        "failure": null
+      },
+      "note": "the backend reports complete and no stop criterion fired"
+    },
+    {
+      "t_mono": 0.283082,
+      "time_base": "software",
+      "event": "cost_measured",
+      "steps_taken": 3250,
+      "frames_saved": 131,
+      "n_particles": 1,
+      "integration_wall_s": 0.22843881999999383,
+      "frame_readout_wall_s": 0.002875661999993895,
+      "frame_write_wall_s": null,
+      "trajectory_write_after_run_s": 0.023082020000003922,
+      "particle_step_rate": 14227.003974193562,
+      "particle_frame_cost": 2.1951618320564082e-05,
+      "peak_rss_bytes": 443969536,
+      "note": "peak_rss is the operator process's high-water mark, which includes the backend running in it. particle_frame_cost covers readout only; a streaming backend's in-loop write is frame_write_wall_s"
+    }
+  ],
+  "finished_at": "2026-11-10T01:36:18.769426+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "entry_id": "sphere_wall_perpendicular_drag_brenner_series",
+  "schema_version": "0.1",
+  "kind": "dimensionless_group",
+  "claim": "The drag on a sphere moving perpendicular to one flat no-slip wall, divided by the bulk Stokes drag, is Brenner's 1961 exact bipolar-coordinate series: lambda_perp = (4/3) sinh(alpha) * sum over n >= 1 of n(n+1)/((2n-1)(2n+3)) * [ (2 sinh((2n+1)alpha) + (2n+1) sinh(2 alpha)) / (4 sinh^2((n+1/2)alpha) - (2n+1)^2 sinh^2(alpha)) - 1 ], with cosh(alpha) = h/a. The perpendicular mobility ratio is 1/lambda_perp.",
+  "symbol": "sphere_wall_perpendicular_drag_brenner_series",
+  "formula": "-(4/3)*sinh(alpha)*Sum(n*(n+1)/((2*n-1)*(2*n+3))*(1 - (2*sinh((2*n+1)*alpha) + (2*n+1)*sinh(2*alpha))/((2*sinh((n+1/2)*alpha))**2 - ((2*n+1)*sinh(alpha))**2)), (n, 1, oo)), alpha = acosh(centre_height/radius)",
+  "inputs": [
+    "radius",
+    "centre_height"
+  ],
+  "validity_conditions": "Rigid sphere, no slip on the sphere and on one infinite flat wall, Newtonian fluid at zero Reynolds number, no other particles, no other walls. Steady motion; holds at every height above contact, which is what makes it the reference the other perpendicular forms are judged against. SIGN: the source writes the force on a sphere moving away from the wall, normalised by the bulk Stokes force, as (4/3) sinh(alpha) * sum[...]*{1 - X}, which is negative. The entry is minus that, i.e. the drag factor, and the formula below carries the source's form with the minus sign in front so nothing was rearranged. The source defines cosh(alpha) = 1 + D/R with D the sphere-wall gap, so cosh(alpha) = h/a. Brenner's paper itself (Chem. Eng. Sci. 16, 242, 1961) was not read; the series is the preprint's statement of it. TRANSCRIPTION CHECKED, NOT A CLAIM: summed numerically on 2026-11-11 it tends to a/gap at contact and to 1 far away, and agrees with the Pade form to 0.70 per cent at worst over gap/a = 1e-3 to 1e2 (src_zhang_2023_unsteady_drag_sphere_near_wall, transcription_check). The sum converges more slowly as the gap shrinks. Variables: radius = a, centre_height = h.",
+  "validity": {
+    "centre_height_over_radius": {
+      "min": 1,
+      "unit": "1"
+    }
+  },
+  "source": "literature:src_zhang_2023_unsteady_drag_sphere_near_wall",
+  "subject": [
+    {
+      "kind": "observable",
+      "id": "tracer_diffusivity"
+    }
+  ],
+  "grade": "E3",
+  "grade_tag": "preprint",
+  "source_ref": "src_zhang_2023_unsteady_drag_sphere_near_wall",
+  "date": "2026-11-11",
+  "supersedes": null,
+  "conflict_with": [],
+  "curated_by": "seat:PENDING"
+}
